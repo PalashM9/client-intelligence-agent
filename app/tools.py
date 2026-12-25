@@ -287,6 +287,147 @@ def check_data_quality(cid, as_of=AS_OF):
                "confidence_rule": "low if 2+ high issues; medium if 1 high or 3+ medium; else high"}, cites)
 
 
+_NOTE_CFG = None
+
+
+def _note_cfg():
+    global _NOTE_CFG
+    if _NOTE_CFG is None:
+        import json
+        from .config import CONFIG_DIR
+        _NOTE_CFG = json.loads((CONFIG_DIR / "note_signals.json").read_text(encoding="utf-8"))
+    return _NOTE_CFG
+
+
+def _has(text, phrases):
+    return [p for p in phrases if re.search(r"\b" + re.escape(p), text)]
+
+
+def get_note_conflicts(cid, as_of=AS_OF):
+    """Compare claims in meeting notes with the data. Returns items with status conflict / unconfirmed / consistent.
+    Every number in an item comes from the tools; the lexicon of claim phrases is in note_signals.json."""
+    cfg = _note_cfg()
+    ao = d(as_of)
+    notes = get_meeting_notes(cid, as_of)["data"]["notes"]
+    usage = {p["product_id"]: p for p in get_usage_trend(cid, as_of)["data"]["products"]}
+    contract = get_contract_status(cid, as_of)["data"]
+    opps = get_opportunities(cid, as_of)["data"]["opportunities"]
+    held = {p for p, u in usage.items() if u.get("held")}
+    cur = contract.get("in_force")
+    arr = cur["arr_eur"] if cur else None
+    ren = [o for o in opps if o["opp_type"] == "renewal"]
+    ren_open = [o for o in ren if o["is_open"]]
+    ren_opp = (ren_open or ren or [None])[-1]
+    tickets = q("SELECT * FROM support_tickets WHERE client_id=? ORDER BY opened_date", (cid,))
+    items, skipped, cites = [], [], []
+
+    def add(n, bullet, signal, status, facts, question, products, extra_cites=()):
+        items.append({"note_id": n["note_id"], "meeting_date": n["meeting_date"], "age_days": n["age_days"], "signal": signal, "status": status,
+                      "note_text": bullet, "products": products, "facts": facts, "question": question})
+        cites.extend([f"note:{n['note_id']}"] + list(extra_cites))
+
+    for n in notes:
+        if n["age_days"] > cfg["max_age_days"]:
+            skipped.append({"note_id": n["note_id"], "reason": f"older than {cfg['max_age_days']} days, not tested"})
+            continue
+        for raw in (n["body"] or "").splitlines():
+            if not raw.strip().startswith("-"):
+                continue
+            bullet = raw.strip().lstrip("-").strip().replace("**", "")
+            low = bullet.lower()
+            prods = []
+            for k in sorted(cfg["product_keywords"], key=len, reverse=True):
+                if k in low:
+                    prods += [p for p in cfg["product_keywords"][k] if p not in prods]
+            target = [p for p in prods if p in usage] or sorted(held)
+            head = f"Note {n['note_id']} ({n['meeting_date']}) says: \"{bullet}\""
+
+            if _has(low, cfg["usage_up"]) or _has(low, cfg["usage_steady"]):
+                steady = bool(_has(low, cfg["usage_steady"])) and not _has(low, cfg["usage_up"])
+                bad, good, other = [], [], []
+                for p in target:
+                    tr = str(usage.get(p, {}).get("trend", ""))
+                    if steady:
+                        (bad if tr.startswith(("declining", "growing")) else good if tr.startswith("stable") else other).append(p)
+                    else:
+                        (bad if tr.startswith("declining") else good if tr.startswith("growing") else other).append(p)
+                if bad:
+                    facts = [usage[p]["summary"] for p in bad if "summary" in usage[p]]
+                    q_ = (f"{head}. The usage data points the other way: {'; '.join(facts)}. "
+                          f"Ask the client what explains the difference (different product, period or measure?).")
+                    add(n, bullet, "usage_claim", "conflict", facts, q_, bad)
+                elif good and not other:
+                    add(n, bullet, "usage_claim", "consistent", [usage[p]["summary"] for p in good if "summary" in usage[p]], None, good)
+                else:
+                    facts = [usage[p]["summary"] for p in (other or target) if p in usage and "summary" in usage[p]]
+                    add(n, bullet, "usage_claim", "unconfirmed", facts, f"{head}. The data does not clearly confirm this: {'; '.join(facts)}. Ask for the numbers behind the claim.", other or target)
+
+            if _has(low, cfg["renewal_agreed"]):
+                facts, status = [], "consistent"
+                ex = []
+                pcts = re.findall(r"([+-]?\d+(?:\.\d+)?)\s*%", bullet)
+                if ren_opp:
+                    ex.append(f"opp:{ren_opp['opp_id']}")
+                    facts.append(f"CRM {ren_opp['opp_id']} is at stage {ren_opp['stage']} with amount {ren_opp['amount_eur']} EUR, expected close {ren_opp['expected_close_date']}")
+                    if ren_opp["is_open"]:
+                        status = "unconfirmed"
+                    implied = pct(ren_opp["amount_eur"], arr) if arr else None
+                    if implied is not None:
+                        facts.append(f"the CRM amount is {implied}% versus current ARR {arr} EUR")
+                        if pcts and abs(implied - float(pcts[0])) > cfg["percent_tolerance_points"]:
+                            status = "conflict"
+                else:
+                    status = "unconfirmed"
+                    facts.append("no renewal opportunity exists in the CRM")
+                if cur:
+                    ex.append(f"contracts:{cur['contract_id']}")
+                    facts.append(f"contract {cur['contract_id']} ends {cur['end_date']}, auto-renew {cur['auto_renew']}, notice deadline {cur['notice_deadline']}"
+                                 + (" (already passed)" if cur["notice_deadline_passed"] else ""))
+                else:
+                    status = "unconfirmed" if status == "consistent" else status
+                    facts.append("no signed contract is in force")
+                    for pc in contract.get("pending_contracts", []):
+                        ex.append(f"contracts:{pc['contract_id']}")
+                        facts.append(f"pending contract {pc['contract_id']} is not signed")
+                q_ = None if status == "consistent" else (f"{head}. Records show: {'; '.join(facts)}. Has the client confirmed in writing or signed, and what is still open?")
+                add(n, bullet, "renewal_claim", status, facts, q_, [], ex)
+
+            if _has(low, cfg["positive_sentiment"]) and not _has(low, cfg["downgrade"]) and n["age_days"] <= cfg.get("sentiment_max_age_days", 120):
+                after = [t for t in tickets if t["opened_date"] > n["meeting_date"]]
+                crit = [t for t in after if t["priority"] in ("P1", "P2")]
+                cs = [t["csat_score"] for t in after if t["csat_score"] is not None]
+                avg = round(sum(cs) / len(cs), 2) if cs else None
+                facts = [f"since {n['meeting_date']} the client opened {len(after)} tickets, {len(crit)} at P1 or P2, "
+                         + (f"average CSAT {avg} from {len(cs)} responses" if cs else "no CSAT responses")]
+                if len(crit) >= 2 or (avg is not None and len(cs) >= 2 and avg < cfg["csat_floor"]):
+                    add(n, bullet, "sentiment_claim", "conflict", facts, f"{head}. Since then: {facts[0]}. Is the sentiment still as positive, and has anyone checked in after those tickets?", [],
+                        [f"ticket:{t['ticket_id']}" for t in crit[:5]])
+                elif after:
+                    add(n, bullet, "sentiment_claim", "consistent", facts, None, [])
+
+            if _has(low, cfg["downgrade"]):
+                facts, status = [], "unconfirmed"
+                ex = []
+                if ren_opp and arr:
+                    ex.append(f"opp:{ren_opp['opp_id']}")
+                    implied = pct(ren_opp["amount_eur"], arr)
+                    facts.append(f"CRM renewal {ren_opp['opp_id']} is {ren_opp['amount_eur']} EUR against current ARR {arr} EUR ({implied}%)")
+                    if implied is not None and implied < -5:
+                        status = "consistent"
+                for p in [p for p in prods if p in usage]:
+                    if "summary" in usage[p]:
+                        facts.append(usage[p]["summary"])
+                        if str(usage[p].get("trend", "")).startswith("declining"):
+                            status = "consistent"
+                q_ = None if status == "consistent" else f"{head}. The data does not yet show this: {'; '.join(facts) or 'no matching records'}. Is the risk already priced into the renewal forecast?"
+                add(n, bullet, "downgrade_signal", status, facts, q_, [p for p in prods if p in usage], ex)
+
+    warns = [f"{s['note_id']}: {s['reason']}" for s in skipped]
+    return out("note_conflicts", cid, as_of, {"items": items, "skipped_notes": skipped,
+               "conflict_count": sum(i["status"] == "conflict" for i in items), "unconfirmed_count": sum(i["status"] == "unconfirmed" for i in items),
+               "consistent_count": sum(i["status"] == "consistent" for i in items)}, cites, warns)
+
+
 TOOLS = {"get_client_profile": get_client_profile, "get_contract_status": get_contract_status, "get_usage_trend": get_usage_trend,
          "get_whitespace": get_whitespace, "get_support_summary": get_support_summary, "get_opportunities": get_opportunities,
-         "get_meeting_notes": get_meeting_notes, "check_data_quality": check_data_quality}
+         "get_meeting_notes": get_meeting_notes, "get_note_conflicts": get_note_conflicts, "check_data_quality": check_data_quality}

@@ -2,6 +2,7 @@
 
 Cleaning is done in code and every problem found is written to the
 data_issues table, so nothing is silently fixed or hidden.
+Run: python -m app.ingest
 """
 import sqlite3
 import pandas as pd

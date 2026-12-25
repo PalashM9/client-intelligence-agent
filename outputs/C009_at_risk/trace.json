@@ -8,6 +8,7 @@
    "get_support_summary",
    "get_opportunities",
    "get_meeting_notes",
+   "get_note_conflicts",
    "check_data_quality"
   ],
   "tool_args": {
@@ -24,7 +25,7 @@
    "Recommended actions",
    "Data gaps and confidence"
   ],
-  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown.",
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
   "focus": "",
   "questions_to_resolve": [],
   "planner": "config",
@@ -33,6 +34,7 @@
  "trace": [
   {
    "step": "plan",
+   "type": "config",
    "planner": "config",
    "tools": [
     "get_client_profile",
@@ -41,105 +43,173 @@
     "get_support_summary",
     "get_opportunities",
     "get_meeting_notes",
+    "get_note_conflicts",
     "check_data_quality"
    ],
-   "tokens": {}
+   "seconds": 0.0
   },
   {
    "step": "tool:get_client_profile",
+   "type": "tool",
    "args": {},
-   "seconds": 0.003
+   "seconds": 0.003,
+   "source_rows": 1,
+   "warnings": 0
   },
   {
    "step": "tool:get_contract_status",
+   "type": "tool",
    "args": {},
-   "seconds": 0.005
+   "seconds": 0.007,
+   "source_rows": 7,
+   "warnings": 0
   },
   {
    "step": "tool:get_usage_trend",
+   "type": "tool",
    "args": {},
-   "seconds": 0.013
+   "seconds": 0.02,
+   "source_rows": 75,
+   "warnings": 0
   },
   {
    "step": "tool:get_support_summary",
+   "type": "tool",
    "args": {
     "window_days": 180
    },
-   "seconds": 0.006
+   "seconds": 0.028,
+   "source_rows": 0,
+   "warnings": 0
   },
   {
    "step": "tool:get_opportunities",
+   "type": "tool",
    "args": {},
-   "seconds": 0.004
+   "seconds": 0.003,
+   "source_rows": 2,
+   "warnings": 0
   },
   {
    "step": "tool:get_meeting_notes",
+   "type": "tool",
    "args": {},
-   "seconds": 0.002
+   "seconds": 0.002,
+   "source_rows": 1,
+   "warnings": 0
+  },
+  {
+   "step": "tool:get_note_conflicts",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.052,
+   "source_rows": 1,
+   "warnings": 0
   },
   {
    "step": "tool:check_data_quality",
+   "type": "tool",
    "args": {},
-   "seconds": 0.016
+   "seconds": 0.048,
+   "source_rows": 0,
+   "warnings": 0
   },
   {
    "step": "write",
-   "mode": "llm",
-   "seconds": 1.72,
+   "type": "llm",
+   "model": "openai/gpt-oss-120b",
+   "seconds": 1.92,
+   "prompt_tokens": 3968,
+   "completion_tokens": 1073,
    "tokens": {
-    "prompt": 3689,
-    "completion": 1157
-   }
+    "prompt": 3968,
+    "completion": 1073
+   },
+   "cost_usd": 0.001239,
+   "mode": "llm"
   },
   {
    "step": "repair",
-   "seconds": 21.27,
+   "type": "llm",
+   "model": "openai/gpt-oss-120b",
+   "seconds": 16.99,
+   "prompt_tokens": 4689,
+   "completion_tokens": 1224,
    "tokens": {
-    "prompt": 4651,
-    "completion": 1330
-   }
+    "prompt": 4689,
+    "completion": 1224
+   },
+   "cost_usd": 0.001438
   },
   {
    "step": "verify",
+   "type": "code",
    "first_pass_violations": 11,
    "repaired": true,
-   "final_violations": 5,
-   "lines_removed": 2
+   "final_violations": 8,
+   "lines_removed": 5
   }
  ],
+ "totals": {
+  "seconds": 19.0,
+  "tool_calls": 8,
+  "llm_calls": 2,
+  "prompt_tokens": 8657,
+  "completion_tokens": 2297,
+  "tokens": 10954,
+  "cost_usd": 0.002677
+ },
  "verification": {
   "ok": false,
-  "numbers_checked": 44,
+  "numbers_checked": 42,
   "violations": [
+   {
+    "line": 8,
+    "type": "unsupported_number",
+    "detail": "628.7",
+    "text": "- **Live Match Data Feed** \u2013 average 5 628.7 API-calls (thousands) vs 5 004.3 last year (+12.5 %); trend growing [calc:usage_trend]"
+   },
+   {
+    "line": 9,
+    "type": "unsupported_number",
+    "detail": "657.0",
+    "text": "- **In-play Odds Feed** \u2013 average 1 657.0 markets priced (thousands) vs 1 353.0 last year (+22.5 %); trend growing [calc:usage_trend]"
+   },
+   {
+    "line": 9,
+    "type": "unsupported_number",
+    "detail": "353.0",
+    "text": "- **In-play Odds Feed** \u2013 average 1 657.0 markets priced (thousands) vs 1 353.0 last year (+22.5 %); trend growing [calc:usage_trend]"
+   },
    {
     "line": 23,
     "type": "unsupported_number",
     "detail": "564",
-    "text": "- Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days away). ARR = EUR 564 000. [calc:contract_status]"
+    "text": "- **Current contract** K-0015 (active) runs 2025-01-01 to 2027-12-31; ARR EUR 564 000 [contracts:K-0015]"
    },
    {
-    "line": 25,
+    "line": 26,
     "type": "unsupported_number",
     "detail": "2025",
-    "text": "- Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0008][opp:O-0007]"
+    "text": "- **Recent opportunities**: a closed-won upsell of EUR 40 000 for LIVE_DATA (2025) and an open cross-sell for STREAM (\u20ac120 000) in qualification stage [opp:O-0008][opp:O-0007]"
    },
    {
-    "line": 43,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "- **Missing qualitative signals:** No explicit churn or downgrade indicators from CRM or recent meetings."
+    "line": 26,
+    "type": "unsupported_number",
+    "detail": "120",
+    "text": "- **Recent opportunities**: a closed-won upsell of EUR 40 000 for LIVE_DATA (2025) and an open cross-sell for STREAM (\u20ac120 000) in qualification stage [opp:O-0008][opp:O-0007]"
    },
    {
-    "line": 44,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "- **Support CSAT:** Only one CSAT response in the window, limiting reliability of the satisfaction trend."
+    "line": 38,
+    "type": "unsupported_number",
+    "detail": "-2027",
+    "text": "- **Schedule a Q2-2027 check-in** to revisit contract renewal options well before the notice deadline [contracts:K-0015]"
    },
    {
-    "line": 45,
+    "line": 42,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "- **Future usage forecasts:** No predictive data provided; trends are based on past 12-month history only."
+    "text": "- No note-conflict items to raise."
    }
   ],
   "first_pass_violations": [
@@ -147,75 +217,134 @@
     "line": 8,
     "type": "unsupported_number",
     "detail": "628.7",
-    "text": "- **Live Match Data Feed:** avg last 3 months = 5 628.7 (up 12.5 % YoY, up 26.6 % vs prior 3 months); trend = growing. Utilisation = 93.8 % of included units. [calc:usage_trend]"
+    "text": "- **Live Match Data Feed** \u2013 average 5 628.7 API-calls (thousands) vs 5 004.3 last year (+12.5 %); trend growing [calc:usage_trend]"
    },
    {
     "line": 9,
     "type": "unsupported_number",
     "detail": "657.0",
-    "text": "- **In-play Odds Feed:** avg last 3 months = 1 657.0 (up 22.5 % YoY, up 28.5 % vs prior 3 months); trend = growing. Utilisation = 115.1 % of included units. [calc:usage_trend]"
+    "text": "- **In-play Odds Feed** \u2013 average 1 657.0 markets priced (thousands) vs 1 353.0 last year (+22.5 %); trend growing [calc:usage_trend]"
    },
    {
-    "line": 13,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "All products show a \u201cgrowing\u201d trend per the usage_trend tool, with positive year-over-year and quarter-over-quarter changes."
+    "line": 9,
+    "type": "unsupported_number",
+    "detail": "353.0",
+    "text": "- **In-play Odds Feed** \u2013 average 1 657.0 markets priced (thousands) vs 1 353.0 last year (+22.5 %); trend growing [calc:usage_trend]"
    },
    {
     "line": 20,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "Support volume has fallen, severity is low, and satisfaction remains moderate."
+    "text": "Support volume is low and severity minimal, with stable satisfaction."
    },
    {
     "line": 23,
     "type": "unsupported_number",
     "detail": "564",
-    "text": "- Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days away). ARR = EUR 564 000. [calc:contract_status]"
+    "text": "- **Current contract** K-0015 (active) runs 2025-01-01 to 2027-12-31; ARR EUR 564 000 [contracts:K-0015]"
    },
    {
-    "line": 25,
+    "line": 26,
     "type": "unsupported_number",
     "detail": "2025",
-    "text": "- Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0007][opp:O-0008]"
+    "text": "- **Recent opportunities**: a closed-won upsell of EUR 40 000 for LIVE_DATA (2025) and an open cross-sell for STREAM (\u20ac120 000) in qualification stage [opp:O-0007][opp:O-0008]"
    },
    {
-    "line": 27,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "No downgrade or termination notices are present."
+    "line": 26,
+    "type": "unsupported_number",
+    "detail": "120",
+    "text": "- **Recent opportunities**: a closed-won upsell of EUR 40 000 for LIVE_DATA (2025) and an open cross-sell for STREAM (\u20ac120 000) in qualification stage [opp:O-0007][opp:O-0008]"
    },
    {
-    "line": 33,
+    "line": 28,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "No competitor trial or scope-reduction signals appear in the notes."
+    "text": "No downgrade or termination signals in CRM."
    },
    {
-    "line": 43,
+    "line": 34,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "- **Missing qualitative signals:** No explicit churn or downgrade indicators from CRM or recent meetings; the meeting note is dated 2026-10-01 and may not reflect the latest client sentiment."
+    "text": "No conflicting notes were identified."
+   },
+   {
+    "line": 40,
+    "type": "unsupported_number",
+    "detail": "-2027",
+    "text": "- **Schedule a Q2-2027 check-in** to revisit contract renewal options well before the notice deadline [contracts:K-0015]"
    },
    {
     "line": 44,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "- **Support CSAT:** Only one CSAT response in the window, limiting reliability of the satisfaction trend."
-   },
-   {
-    "line": 45,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "- **Future usage forecasts:** No predictive data provided; trends are based on past 12-month history only."
+    "text": "- No note-conflict items to raise."
    }
   ],
   "repaired": true,
   "removed_lines": [
-   "- Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days away). ARR = EUR 564 000. [calc:contract_status]",
-   "- Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0008][opp:O-0007]"
+   "- **Live Match Data Feed** \u2013 average 5 628.7 API-calls (thousands) vs 5 004.3 last year (+12.5 %); trend growing [calc:usage_trend]",
+   "- **In-play Odds Feed** \u2013 average 1 657.0 markets priced (thousands) vs 1 353.0 last year (+22.5 %); trend growing [calc:usage_trend]",
+   "- **Current contract** K-0015 (active) runs 2025-01-01 to 2027-12-31; ARR EUR 564 000 [contracts:K-0015]",
+   "- **Recent opportunities**: a closed-won upsell of EUR 40 000 for LIVE_DATA (2025) and an open cross-sell for STREAM (\u20ac120 000) in qualification stage [opp:O-0008][opp:O-0007]",
+   "- **Schedule a Q2-2027 check-in** to revisit contract renewal options well before the notice deadline [contracts:K-0015]"
   ]
  },
- "total_seconds": 23.03,
- "run_at": "2026-12-25T17:09:19"
+ "quality": {
+  "rubric": {
+   "score_pct": 89.5,
+   "items": [
+    {
+     "check": "required_sections_present_in_order",
+     "passed": true,
+     "weight": 3,
+     "detail": "7 of 7 sections found"
+    },
+    {
+     "check": "data_gaps_section_states_confidence",
+     "passed": true,
+     "weight": 3,
+     "detail": "confidence value: high"
+    },
+    {
+     "check": "about_one_page",
+     "passed": true,
+     "weight": 2,
+     "detail": "391 words"
+    },
+    {
+     "check": "has_actionable_section",
+     "passed": true,
+     "weight": 2,
+     "detail": "Recommended actions"
+    },
+    {
+     "check": "citation_density",
+     "passed": true,
+     "weight": 2,
+     "detail": "21 citations on 16 bullets"
+    },
+    {
+     "check": "note_conflicts_raised",
+     "passed": true,
+     "weight": 3,
+     "detail": "0 of 0 notes with conflicts mentioned"
+    },
+    {
+     "check": "warnings_surfaced",
+     "passed": true,
+     "weight": 2,
+     "detail": "0 tool warnings, gaps section 142 characters"
+    },
+    {
+     "check": "no_unverified_lines",
+     "passed": false,
+     "weight": 2,
+     "detail": "some lines unverified"
+    }
+   ]
+  },
+  "judge": null
+ },
+ "total_seconds": 19.0,
+ "run_at": "2026-12-25T17:48:01"
 }

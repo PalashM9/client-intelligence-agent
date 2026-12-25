@@ -2,7 +2,7 @@ import json
 from .config import CONFIG_DIR, PROMPT_DIR
 from . import llm
 
-TRIGGERS = json.loads((CONFIG_DIR / "triggers.json").read_text())
+TRIGGERS = json.loads((CONFIG_DIR / "triggers.json").read_text(encoding="utf-8"))
 
 
 def make_plan(trigger, rep_context="", use_llm=True):
@@ -16,7 +16,7 @@ def make_plan(trigger, rep_context="", use_llm=True):
         return plan
     try:
         res, usage = llm.chat_json([
-            {"role": "system", "content": (PROMPT_DIR / "planner.md").read_text()},
+            {"role": "system", "content": (PROMPT_DIR / "planner.md").read_text(encoding="utf-8")},
             {"role": "user", "content": json.dumps({"trigger": trigger, "default_tools": cfg["tools"], "optional_tools": cfg.get("optional_tools", []), "rep_context": rep_context})}])
         for t in res.get("extra_tools", []):
             if t in cfg.get("optional_tools", []) and t not in plan["tools"]:

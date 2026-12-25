@@ -10,6 +10,11 @@ def prompt_evidence(evidence):
         data = json.loads(json.dumps(e["data"], default=str))
         for c in data.get("candidates", []) if isinstance(data, dict) else []:
             c["description"] = (c.get("description") or "")[:220]
+        if k == "get_note_conflicts":
+            for it in data.get("items", []):
+                if it.get("question"):
+                    it.pop("facts", None)
+                    it.pop("note_text", None)
         slim[k] = {"data": data, "warnings": e["warnings"],
                    "cite_ids": [c for c in e["cite_ids"] if not c.startswith(("usage:", "contract_line:"))]}
     return slim
@@ -22,14 +27,14 @@ def _payload(client, plan, rep_context, evidence):
 
 
 def write_llm(client, plan, rep_context, evidence):
-    text, usage = llm.chat([{"role": "system", "content": (PROMPT_DIR / "writer.md").read_text()},
+    text, usage = llm.chat([{"role": "system", "content": (PROMPT_DIR / "writer.md").read_text(encoding="utf-8")},
                             {"role": "user", "content": _payload(client, plan, rep_context, evidence)}])
     return text.strip(), usage
 
 
 def repair_llm(client, plan, rep_context, evidence, draft, violations):
     probs = "\n".join(f"- line {v['line']}: {v['type']} ({v['detail']}): {v['text'][:160]}" for v in violations[:25])
-    text, usage = llm.chat([{"role": "system", "content": (PROMPT_DIR / "repair.md").read_text()},
+    text, usage = llm.chat([{"role": "system", "content": (PROMPT_DIR / "repair.md").read_text(encoding="utf-8")},
                             {"role": "user", "content": f"PROBLEMS:\n{probs}\n\nDRAFT:\n{draft}\n\nCONTEXT:\n{_payload(client, plan, rep_context, evidence)}"}])
     return text.strip(), usage
 
@@ -76,12 +81,18 @@ def write_offline(client, plan, rep_context, evidence):
     osec = next((s for s in plan["sections"] if "pportunit" in s or "ipeline" in s or "commercial" in s.lower()), first)
     for o in g("get_opportunities")["data"].get("opportunities", []):
         sec[osec].append(f"- {o['opp_id']} {o['opp_type']} {o['product_id'] or ''} {o['stage']}, €{o['amount_eur']:,}, expected close {o['expected_close_date']}: {o['next_step'] or 'no next step recorded'}. [opp:{o['opp_id']}]".replace("  ", " "))
-    nsec = next((s for s in plan["sections"] if "eeting" in s or "elationship" in s), first)
+    nsec = next((s for s in plan["sections"] if "eeting" in s or "elationship" in s or "otes" in s), first)
     notes = g("get_meeting_notes")["data"].get("notes", [])
     for n in notes[-3:]:
         sec[nsec].append(f"- {n['meeting_date']} {n['title']} (author {n['author']}) is on file; read it before the meeting. [note:{n['note_id']}]")
     if not notes:
         sec[nsec].append("- No meeting notes on file for this client. [calc:meeting_notes]")
+    qsec = next((s for s in plan["sections"] if "uestion" in s or "alking" in s), nsec)
+    for it in g("get_note_conflicts")["data"].get("items", []):
+        if it["status"] in ("conflict", "unconfirmed"):
+            sec[qsec].append(f"- Question for the rep ({it['status']}): {it['question']} [note:{it['note_id']}][calc:note_conflicts]")
+        else:
+            sec[nsec].append(f"- Note {it['note_id']} claim is consistent with the data: {'; '.join(it['facts'])} [note:{it['note_id']}][calc:note_conflicts]")
     dq = g("check_data_quality")["data"]
     last = plan["sections"][-1]
     sec[last].append(f"- Overall confidence: {dq.get('confidence')} ({dq.get('issue_count')} issues). [calc:data_quality]")

@@ -1,0 +1,76 @@
+{
+ "_comment": "Lexicon for comparing meeting-note claims with the data. Edit phrases here; no code change needed.",
+ "max_age_days": 300,
+ "percent_tolerance_points": 2.0,
+ "csat_floor": 3.5,
+ "product_keywords": {
+  "streaming": [
+   "STREAM"
+  ],
+  "streams": [
+   "STREAM"
+  ],
+  "live data": [
+   "LIVE_DATA"
+  ],
+  "in-play": [
+   "ODDS_LIVE"
+  ],
+  "odds": [
+   "ODDS_PRE",
+   "ODDS_LIVE"
+  ],
+  "widgets": [
+   "WIDGETS"
+  ],
+  "visualisation": [
+   "WIDGETS"
+  ],
+  "historical stats": [
+   "STATS_ARCHIVE"
+  ],
+  "archive": [
+   "STATS_ARCHIVE"
+  ],
+  "integrity": [
+   "INTEGRITY"
+  ],
+  "fan dashboards": [
+   "FAN_INSIGHTS"
+  ],
+  "fan analytics": [
+   "FAN_INSIGHTS"
+  ]
+ },
+ "usage_up": [
+  "up massively",
+  "growing",
+  "growth",
+  "record",
+  "big success",
+  "performing well",
+  "used heavily"
+ ],
+ "usage_steady": [
+  "steady usage",
+  "stable usage"
+ ],
+ "positive_sentiment": [
+  "delighted",
+  "happy",
+  "satisfied",
+  "still positive",
+  "valued"
+ ],
+ "renewal_agreed": [
+  "basically agreed",
+  "agreed commercially",
+  "terms agreed"
+ ],
+ "downgrade": [
+  "reduced",
+  "trialling another",
+  "budget pressure"
+ ],
+ "sentiment_max_age_days": 120
+}

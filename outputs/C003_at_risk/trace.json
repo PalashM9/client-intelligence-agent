@@ -48,95 +48,110 @@
   {
    "step": "tool:get_client_profile",
    "args": {},
-   "seconds": 0.002
+   "seconds": 0.004
   },
   {
    "step": "tool:get_contract_status",
    "args": {},
-   "seconds": 0.008
+   "seconds": 0.132
   },
   {
    "step": "tool:get_usage_trend",
    "args": {},
-   "seconds": 0.011
+   "seconds": 0.156
   },
   {
    "step": "tool:get_support_summary",
    "args": {
     "window_days": 180
    },
-   "seconds": 0.004
+   "seconds": 0.129
   },
   {
    "step": "tool:get_opportunities",
    "args": {},
-   "seconds": 0.003
+   "seconds": 0.025
   },
   {
    "step": "tool:get_meeting_notes",
    "args": {},
-   "seconds": 0.005
+   "seconds": 0.065
   },
   {
    "step": "tool:check_data_quality",
    "args": {},
-   "seconds": 0.02
+   "seconds": 0.161
   },
   {
    "step": "write",
    "mode": "llm",
-   "seconds": 2.33,
+   "seconds": 1.87,
    "tokens": {
-    "prompt": 3318,
-    "completion": 1543
+    "prompt": 3404,
+    "completion": 1120
    }
   },
   {
    "step": "repair",
-   "error": "Groq call failed: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0fxagheep4s5sph3zxh0n2s` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3725, Req"
+   "seconds": 13.35,
+   "tokens": {
+    "prompt": 3962,
+    "completion": 1311
+   }
   },
   {
    "step": "verify",
-   "first_pass_violations": 2,
-   "repaired": false,
-   "final_violations": 2,
+   "first_pass_violations": 6,
+   "repaired": true,
+   "final_violations": 0,
    "lines_removed": 0
   }
  ],
  "verification": {
-  "ok": false,
-  "numbers_checked": 30,
-  "violations": [
-   {
-    "line": 16,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "- **Notable outages**:"
-   },
-   {
-    "line": 42,
-    "type": "uncited_line",
-    "detail": "no citation",
-    "text": "- **Missing information**: no explicit competitor trial data, no formal downgrade request, and the meeting note\u2019s usage claim is not quantified."
-   }
-  ],
+  "ok": true,
+  "numbers_checked": 33,
+  "violations": [],
   "first_pass_violations": [
    {
-    "line": 16,
+    "line": 17,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "- **Notable outages**:"
+    "text": "- 5 tickets in the last 180 days, same volume as previous window (change 0 %)."
+   },
+   {
+    "line": 18,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Priority breakdown: P2 = 2, P3 = 2, P4 = 1; no P1 tickets."
+   },
+   {
+    "line": 19,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Notable incidents:"
+   },
+   {
+    "line": 32,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- The streaming usage trend from the data contradicts the \u201cup massively\u201d comment; this discrepancy should be clarified with the client."
    },
    {
     "line": 42,
     "type": "uncited_line",
     "detail": "no citation",
-    "text": "- **Missing information**: no explicit competitor trial data, no formal downgrade request, and the meeting note\u2019s usage claim is not quantified."
+    "text": "- No conflicting meeting-note items flagged as \u201cconflict\u201d or \u201cunconfirmed\u201d."
+   },
+   {
+    "line": 43,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Missing qualitative insight on why streaming usage is declining despite the client\u2019s positive comment."
    }
   ],
-  "repaired": false,
+  "repaired": true,
   "removed_lines": []
  },
- "total_seconds": 14.65,
- "run_at": "2026-12-25T16:24:23"
+ "total_seconds": 15.41,
+ "run_at": "2026-12-25T17:36:04"
 }

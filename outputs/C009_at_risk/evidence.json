@@ -494,6 +494,39 @@
   ],
   "warnings": []
  },
+ "get_note_conflicts": {
+  "tool": "note_conflicts",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "items": [
+    {
+     "note_id": "N-011",
+     "meeting_date": "2026-10-01",
+     "age_days": 31,
+     "signal": "usage_claim",
+     "status": "consistent",
+     "note_text": "Growth across all markets; they want to add live streaming for in-play customers next year.",
+     "products": [
+      "ODDS_LIVE"
+     ],
+     "facts": [
+      "ODDS_LIVE: average of last 3 months 1657.0 vs 1353.0 in the same 3 months last year (22.5%) and 1289.0 in the previous 3 months (28.5%); trend growing"
+     ],
+     "question": null
+    }
+   ],
+   "skipped_notes": [],
+   "conflict_count": 0,
+   "unconfirmed_count": 0,
+   "consistent_count": 1
+  },
+  "cite_ids": [
+   "note:N-011",
+   "calc:note_conflicts"
+  ],
+  "warnings": []
+ },
  "check_data_quality": {
   "tool": "data_quality",
   "client_id": "C009",

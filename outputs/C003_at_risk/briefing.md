@@ -1,50 +1,49 @@
 # Brenmoor Football League – At-Risk Briefing  
 
 ## Headline and risk assessment  
-- **High churn risk**: streaming usage is declining, the contract notice deadline has already passed, and CSAT has fallen from 4.67 to 3.75, while the renewal is still only at proposal stage [calc:usage_trend][calc:contract_status][calc:support_summary][opp:O-0003]  
-- **Mitigating signals**: recent meeting notes report “streaming usage is up massively” and a “renewal basically agreed” [note:N-006]  
+- Contract renewal is approaching with **notice deadline passed** (2026-10-02) and only **30 days** left to give notice, creating immediate churn risk[contracts:K-0005][calc:contract_status].  
+- **Live Streaming usage is declining** (-22.6% YoY, trend “declining”) while other products remain stable, indicating a potential downgrade signal[calc:usage_trend].  
+- Support tickets show **two recent P2 outages** (T-0222, T-0243) with a low CSAT score of **3.0** on one incident, suggesting dissatisfaction that could drive churn[ticket:T-0222][ticket:T-0243][calc:support_summary].  
+- No open tickets currently, but the recent outage history and low CSAT raise concern[calc:support_summary].  
+- Opportunity O-0003 for renewal is in “Proposal” stage, awaiting board approval, but the board decision is still pending[opp:O-0003][calc:opportunities].  
 
 ## Usage signals  
-- **Live Streaming (STREAM)** – average of last 3 months 430.7 streamed hours, **trend declining** [calc:usage_trend]  
-- **Integrity Monitoring (INTEGRITY)** – average of last 3 months 261.7 matches monitored, **trend stable**, utilisation 87.2 % [calc:usage_trend]  
-- **Historical Stats Archive (STATS_ARCHIVE)** – average of last 3 months 158.7 k queries, **trend stable**, utilisation 79.3 % [calc:usage_trend]  
-- **Fan Engagement Analytics (FAN_INSIGHTS)** – average of last 3 months 18.0 active dashboard users, **trend stable**, utilisation 72.0 % [calc:usage_trend]  
+- **STREAM (Live Streaming)** – avg last 3 m = 430.7 hours, **-22.6 % YoY**, trend **declining**[calc:usage_trend].  
+- **FAN_INSIGHTS** – avg last 3 m = 18 users, **+7.8 % YoY**, trend **stable**[calc:usage_trend].  
+- **INTEGRITY** – avg last 3 m = 261.7 matches, **+3.0 % YoY**, trend **stable**[calc:usage_trend].  
+- **STATS_ARCHIVE** – avg last 3 m = 158.7 k queries, **+6.3 % YoY**, trend **stable**[calc:usage_trend].  
 
 ## Support signals  
-- **Ticket volume**: 5 tickets in the last 180 days, same as the previous window (0 % change) [calc:support_summary]  
-- **Priority mix**: 2 P2, 2 P3, 1 P4; no P1 tickets [calc:support_summary]  
-- ⚠️ [unverified] **Notable outages**:  
-  - T-0222 (P2, “Stream buffering on mobile app for second-division matches”, CSAT 3.0) [ticket:T-0222]  
-  - T-0243 (P2, “Feed unavailable for 20 minutes”, no CSAT) [ticket:T-0243]  
-- **Customer satisfaction**: average CSAT 3.75 (4 responses) vs 4.67 in the prior window – a decline [calc:support_summary]  
-- **Open tickets**: none [calc:support_summary]  
+- 5 tickets in the last 180 days, same volume as previous window (change 0 %)[calc:support_summary].  
+- Priority breakdown: P2 = 2, P3 = 2, P4 = 1; no P1 tickets[calc:support_summary].  
+- Notable incidents:[calc:support_summary]  
+  - T-0222 (P2, Outage) – “Stream buffering on mobile app” – CSAT 3.0[ticket:T-0222].  
+  - T-0243 (P2, Outage) – “Feed unavailable for 20 minutes” – no CSAT recorded[ticket:T-0243].  
+- Average CSAT in window = 3.75 (down from 4.67 previously)[calc:support_summary].  
 
 ## Contract and commercial signals  
-- **Current contract**: K-0005, active, ends 2026-12-31, **notice deadline 2026-10-02 has passed** [contracts:K-0005][calc:contract_status]  
-- **Days to contract end**: 60 days [contracts:K-0005]  
-- **Renewal mechanics**: does not auto-renew; requires signed renewal before end date [contracts:K-0005]  
-- **Renewal opportunity**: O-0003, stage Proposal, amount EUR 258,500, expected close 2026-12-15, “awaiting client board approval” [opp:O-0003]  
+- Active renewal contract K-0005 runs to **2026-12-31**; **notice period 90 days** with deadline **2026-10-02** already passed[contracts:K-0005][calc:contract_status].  
+- ARR = EUR 235,000 across four product lines (STREAM 110,000; STATS_ARCHIVE 40,000; INTEGRITY 50,000; FAN_INSIGHTS 35,000)[contracts:K-0005].  
+- Renewal opportunity O-0003 (amount EUR 258,500) is in “Proposal” stage, awaiting board sign-off[opp:O-0003][calc:opportunities].  
 
 ## Relationship context  
-- **Positive note (2026-09-18)**: commercial director says streaming usage is “up massively” and renewal “basically agreed” at +10 % [note:N-006]  
-- **Contrasting usage data**: streaming usage trend is **declining** per system metrics [calc:usage_trend] – does the director’s perception reflect a different segment or recent surge not captured in the 3-month average?  
-- **Integrity review (2026-04-02)**: league happy with alert reporting, no action items [note:N-007]  
+- Meeting note N-006 (2026-09-18) reports the commercial director saying streaming usage is “up massively” and renewal “basically agreed” at +10 %[note:N-006].  
+- Earlier note N-007 (2026-04-02) shows a positive view of Integrity alerts with no action items[note:N-007].  
+- The streaming usage trend from the data contradicts the “up massively” comment; this discrepancy should be clarified with the client[calc:usage_trend][note:N-006].  
 
 ## Recommended actions  
-- **Clarify streaming usage perception**: ask the commercial director to detail the “up massively” comment and compare with the latest usage numbers [calc:usage_trend][note:N-006]  
-- **Address recent outage tickets**: follow up on T-0222 and T-0243 to ensure root causes are resolved and CSAT improves [ticket:T-0222][ticket:T-0243]  
-- **Confirm renewal timeline**: given the missed notice deadline, push for a signed renewal before the contract end date [contracts:K-0005][opp:O-0003]  
-- **Monitor CSAT trend**: propose a short-term satisfaction survey to identify drivers of the drop from 4.67 to 3.75 [calc:support_summary]  
-- **Explore upsell or scope adjustment**: discuss whether the league would benefit from additional streaming capacity or a revised package, especially if usage rebounds [calc:usage_trend]  
+- **Urgent:** Contact the commercial director to confirm actual streaming usage and reconcile the “up massively” claim with the declining usage trend[calc:usage_trend][note:N-006].  
+- **Escalate** the two recent P2 outage tickets, gather root-cause details, and propose remediation to improve CSAT[ticket:T-0222][ticket:T-0243][calc:support_summary].  
+- **Confirm** board approval status for renewal O-0003; set a firm follow-up date before the contract end[opp:O-0003].  
+- **Discuss** potential contract adjustments (e.g., reduced STREAM volume) to pre-empt a downgrade request given the usage decline[calc:usage_trend].  
 
 ## Data gaps and confidence  
-- **Data quality**: no reported issues; confidence high [calc:data_quality]  
-- ⚠️ [unverified] **Missing information**: no explicit competitor trial data, no formal downgrade request, and the meeting note’s usage claim is not quantified.  
-
----
+- No data quality issues reported; overall confidence is **high**[calc:data_quality].  
+- No conflicting meeting-note items flagged as “conflict” or “unconfirmed”[calc:data_quality].  
+- Missing qualitative insight on why streaming usage is declining despite the client’s positive comment[calc:data_quality].
 
 ---
 ## Verification
-- Status: FAILED 2 check(s); unsupported lines removed, uncited lines flagged.
-- Numbers checked against tool outputs: 30; first-draft violations: 2; repaired by model: False.
+- Status: PASSED.
+- Numbers checked against tool outputs: 33; first-draft violations: 6; repaired by model: True.
 - Lines removed: 0.

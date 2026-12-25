@@ -1,51 +1,49 @@
-# Risk Briefing – Pellucid Odds (at_risk)
+# Pellucid Odds – At-Risk Briefing  
 
 ## Headline and risk assessment
-- **Risk level:** Low – all usage metrics are growing, support volume is down, and the contract is active with ample notice period. No clear downgrade or churn signals appear in the data. [calc:usage_trend][calc:support_summary][calc:contract_status][note:N-011]
+- **Risk of churn or downgrade appears low**: all product usages are “growing” with utilisation at or above included volumes, support tickets are few and CSAT remains 4.0/5, and the contract is active with a notice deadline 2027-10-02 well beyond the next 90 days [calc:usage_trend][calc:support_summary][calc:contract_status]  
 
 ## Usage signals
-- **Integrity Monitoring:** avg last 3 months = 373.0 (up 14.0 % YoY, up 19.9 % vs prior 3 months); trend = growing. Utilisation = 103.6 % of included units. [calc:usage_trend]  
-- **Live Match Data Feed:** avg last 3 months = 5628.7 (up 12.5 % YoY, up 26.6 % vs prior 3 months); trend = growing. Utilisation = 93.8 % of included units. [calc:usage_trend]  
-- **In-play Odds Feed:** avg last 3 months = 1657.0 (up 22.5 % YoY, up 28.5 % vs prior 3 months); trend = growing. Utilisation = 115.1 % of included units. [calc:usage_trend]  
-- **Pre-match Odds Feed:** avg last 3 months = 927.0 (up 20.9 % YoY, up 31.8 % vs prior 3 months); trend = growing. Utilisation = 96.6 % of included units. [calc:usage_trend]  
-- **Match Visualisation Widgets:** avg last 3 months = 52.7 (up 12.4 % YoY, up 22.8 % vs prior 3 months); trend = growing. Utilisation = 109.8 % of included units. [calc:usage_trend]  
+- **Integrity Monitoring** – average usage 373.0 matches (last 3 months) vs 327.3 same period last year (+14.0 %); trend growing [calc:usage_trend]  
+- **Pre-match Odds Feed** – average 927.0 markets priced (thousands) vs 766.7 last year (+20.9 %); trend growing [calc:usage_trend]  
+- **Match Visualisation Widgets** – average 52.7 million impressions vs 46.9 million last year (+12.4 %); trend growing [calc:usage_trend]  
 
-All products show a “growing” trend per the usage_trend tool. [calc:usage_trend]
+All products are at or above their included monthly units (utilisation 93.8 %–115.1 %) and have only occasional months over the limit, indicating healthy consumption [calc:usage_trend]  
 
 ## Support signals
-- Tickets in the last 180 days: 2 (down 50 % vs previous 180-day window). [calc:support_summary]  
-- No P1 tickets in the window; average CSAT = 4.0 (down slightly from 4.5 previously). [calc:support_summary]  
-- Open tickets: 0. [calc:support_summary]  
+- **Tickets (last 180 days)**: 2 tickets (down 50 % vs prior window); both P4 priority, categories Access and Billing [calc:support_summary]  
+- **Open tickets**: none [calc:support_summary]  
+- **CSAT**: average 4.0 / 5 (previous window 4.5); only one response [calc:support_summary]  
 
-Support volume has fallen, severity is low, and satisfaction remains moderate. [calc:support_summary]
+Support volume is low and severity minimal, with stable satisfaction [calc:support_summary]  
 
 ## Contract and commercial signals
-- No pending contracts or renewal negotiations noted. [calc:contract_status]  
-
-No downgrade or termination notices are present in the available data. [calc:contract_status]
+- **Notice period** 90 days; deadline 2027-10-02 (335 days away) [contracts:K-0015]  
+- **Auto-renewal** in place unless notice is given by the deadline [contracts:K-0015]  
 
 ## Relationship context
-- Account owner: Grace Okafor; client since 2022-01-01; tier = Strategic. [calc:client_profile]  
-- Meeting on 2026-10-01 notes a desire to **add live streaming for in-play customers next year** and an expansion discussion, not a reduction. [note:N-011]  
+- **Strategic tier client** in the Sportsbook segment, owned by Grace Okafor since 2022-01-01 [calc:client_profile]  
+- **Meeting note (2026-10-01)** reports “Growth across all markets; they want to add live streaming for in-play customers next year” – aligns with usage growth for ODDS_LIVE [note:N-011][calc:meeting_notes]  
 
-No competitor trial or scope-reduction signals appear in the notes. [note:N-011]
+No conflicting notes were identified [calc:note_conflicts]  
 
 ## Recommended actions
-- **Confirm streaming interest:** Ask Grace to clarify the planned streaming scope, timeline, and any budget implications. (Based on meeting note indicating expansion.) [note:N-011]  
-- **Review utilisation caps:** Several products are over-utilising included units (e.g., In-play Odds Feed 115.1 %, Widgets 109.8 %). Discuss potential overage fees or contract amendment. [calc:usage_trend]  
-- **Maintain support engagement:** With low ticket volume, schedule a proactive health check to ensure any emerging issues are caught early. (Based on declining support volume.) [calc:support_summary]  
-- **Monitor cross-sell opportunity:** Follow up on the STREAM opportunity to keep the pipeline active before the contract renewal window. [opp:O-0007]  
+- **Confirm streaming expansion intent**: ask Grace to detail the planned scope, timeline, and any budget considerations for the STREAM opportunity [calc:opportunities]  
+- **Monitor CSAT**: with only one recent response, encourage a broader survey to ensure satisfaction remains high [calc:support_summary]  
+- **Review utilisation caps**: several products are slightly over included units (e.g., ODDS_LIVE 115.1 %); discuss potential contract adjustments before the next renewal [calc:usage_trend]  
 
 ## Data gaps and confidence
-- **Data quality:** No issues reported; confidence = high. [calc:data_quality]  
-- ⚠️ [unverified] **Missing qualitative signals:** No explicit churn or downgrade indicators from CRM or recent meetings.  
-- ⚠️ [unverified] **Support CSAT:** Only one CSAT response in the window, limiting reliability of the satisfaction trend.  
-- ⚠️ [unverified] **Future usage forecasts:** No predictive data provided; trends are based on past 12-month history only.
+- No data quality issues reported; confidence in the data is **high** [calc:data_quality]  
+- ⚠️ [unverified] No note-conflict items to raise.
 
 ---
 ## Verification
-- Status: FAILED 5 check(s); unsupported lines removed, uncited lines flagged.
-- Numbers checked against tool outputs: 44; first-draft violations: 11; repaired by model: True.
-- Lines removed: 2.
-  - removed: - Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days a
-  - removed: - Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0008][opp:O
+- Status: FAILED 8 check(s); unsupported lines removed, uncited lines flagged.
+- Numbers checked against tool outputs: 42; first-draft violations: 11; repaired by model: True.
+- Lines removed: 5.
+- Rubric quality score: 89.5%.
+  - removed: - **Live Match Data Feed** – average 5 628.7 API-calls (thousands) vs 5 004.3 last year (+12.5 %); trend growing [calc:usage_trend]
+  - removed: - **In-play Odds Feed** – average 1 657.0 markets priced (thousands) vs 1 353.0 last year (+22.5 %); trend growing [calc:usage_trend]
+  - removed: - **Current contract** K-0015 (active) runs 2025-01-01 to 2027-12-31; ARR EUR 564 000 [contracts:K-0015]
+  - removed: - **Recent opportunities**: a closed-won upsell of EUR 40 000 for LIVE_DATA (2025) and an open cross-sell for STREAM (€120 000) in qualifica
+  - removed: - **Schedule a Q2-2027 check-in** to revisit contract renewal options well before the notice deadline [contracts:K-0015]

@@ -1,0 +1,207 @@
+{
+ "plan": {
+  "trigger": "at_risk",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_support_summary",
+   "get_opportunities",
+   "get_meeting_notes",
+   "get_note_conflicts",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline and risk assessment",
+   "Usage signals",
+   "Support signals",
+   "Contract and commercial signals",
+   "Relationship context",
+   "Recommended actions",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "type": "config",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_support_summary",
+    "get_opportunities",
+    "get_meeting_notes",
+    "get_note_conflicts",
+    "check_data_quality"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "step": "tool:get_client_profile",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.003,
+   "source_rows": 1,
+   "warnings": 0
+  },
+  {
+   "step": "tool:get_contract_status",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.007,
+   "source_rows": 2,
+   "warnings": 0
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.009,
+   "source_rows": 2,
+   "warnings": 1
+  },
+  {
+   "step": "tool:get_support_summary",
+   "type": "tool",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.015,
+   "source_rows": 0,
+   "warnings": 1
+  },
+  {
+   "step": "tool:get_opportunities",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.003,
+   "source_rows": 1,
+   "warnings": 0
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.004,
+   "source_rows": 0,
+   "warnings": 1
+  },
+  {
+   "step": "tool:get_note_conflicts",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.018,
+   "source_rows": 0,
+   "warnings": 0
+  },
+  {
+   "step": "tool:check_data_quality",
+   "type": "tool",
+   "args": {},
+   "seconds": 0.021,
+   "source_rows": 0,
+   "warnings": 0
+  },
+  {
+   "step": "write",
+   "type": "template",
+   "mode": "offline-template",
+   "seconds": 0.0
+  },
+  {
+   "step": "verify",
+   "type": "code",
+   "first_pass_violations": 0,
+   "repaired": false,
+   "final_violations": 0,
+   "lines_removed": 0
+  }
+ ],
+ "totals": {
+  "seconds": 0.03,
+  "tool_calls": 8,
+  "llm_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "tokens": 0,
+  "cost_usd": 0
+ },
+ "verification": {
+  "ok": true,
+  "numbers_checked": 17,
+  "violations": [],
+  "first_pass_violations": [],
+  "repaired": false,
+  "removed_lines": []
+ },
+ "quality": {
+  "rubric": {
+   "score_pct": 100.0,
+   "items": [
+    {
+     "check": "required_sections_present_in_order",
+     "passed": true,
+     "weight": 3,
+     "detail": "7 of 7 sections found"
+    },
+    {
+     "check": "data_gaps_section_states_confidence",
+     "passed": true,
+     "weight": 3,
+     "detail": "confidence value: high"
+    },
+    {
+     "check": "about_one_page",
+     "passed": true,
+     "weight": 2,
+     "detail": "227 words"
+    },
+    {
+     "check": "has_actionable_section",
+     "passed": true,
+     "weight": 2,
+     "detail": "Recommended actions"
+    },
+    {
+     "check": "citation_density",
+     "passed": true,
+     "weight": 2,
+     "detail": "15 citations on 14 bullets"
+    },
+    {
+     "check": "note_conflicts_raised",
+     "passed": true,
+     "weight": 3,
+     "detail": "0 of 0 notes with conflicts mentioned"
+    },
+    {
+     "check": "warnings_surfaced",
+     "passed": true,
+     "weight": 2,
+     "detail": "3 tool warnings, gaps section 372 characters"
+    },
+    {
+     "check": "no_unverified_lines",
+     "passed": true,
+     "weight": 2,
+     "detail": "all lines cited"
+    }
+   ]
+  },
+  "judge": null
+ },
+ "total_seconds": 0.03,
+ "run_at": "2026-12-25T18:12:08"
+}

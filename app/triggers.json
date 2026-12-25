@@ -8,6 +8,7 @@
    "get_opportunities",
    "get_support_summary",
    "get_meeting_notes",
+   "get_note_conflicts",
    "check_data_quality"
   ],
   "optional_tools": [
@@ -18,7 +19,7 @@
     "window_days": 180
    }
   },
-  "emphasis": "Contract end date, notice deadline and what happens if nothing is done; ARR and change at last renewal; open renewal opportunity and its amount; usage vs included volume as the basis for pricing/scope; open support problems that could block signature.",
+  "emphasis": "Contract end date, notice deadline and what happens if nothing is done; ARR and change at last renewal; open renewal opportunity and its amount; usage vs included volume as the basis for pricing/scope; open support problems that could block signature. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
   "sections": [
    "Headline",
    "Contract and renewal position",
@@ -40,6 +41,7 @@
    "get_opportunities",
    "get_support_summary",
    "get_meeting_notes",
+   "get_note_conflicts",
    "check_data_quality"
   ],
   "optional_tools": [
@@ -50,7 +52,7 @@
     "window_days": 90
    }
   },
-  "emphasis": "A short account snapshot, what was said in the latest meetings, open opportunities and their next steps, recent support issues, contract dates that matter, and good questions to ask.",
+  "emphasis": "A short account snapshot, what was said in the latest meetings, open opportunities and their next steps, recent support issues, contract dates that matter, and good questions to ask. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
   "sections": [
    "Headline",
    "Account snapshot",
@@ -72,6 +74,7 @@
    "get_opportunities",
    "get_support_summary",
    "get_meeting_notes",
+   "get_note_conflicts",
    "check_data_quality"
   ],
   "optional_tools": [],
@@ -80,7 +83,7 @@
     "window_days": 180
    }
   },
-  "emphasis": "Held products running close to or over included volume (volume upsell), ranked white-space products with evidence (segment fit, peer adoption, related products held), past lost or open opportunities for those products, and support problems that would undermine a pitch.",
+  "emphasis": "Held products running close to or over included volume (volume upsell), ranked white-space products with evidence (segment fit, peer adoption, related products held), past lost or open opportunities for those products, and support problems that would undermine a pitch. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
   "sections": [
    "Headline",
    "Volume growth on held products",
@@ -101,6 +104,7 @@
    "get_support_summary",
    "get_opportunities",
    "get_meeting_notes",
+   "get_note_conflicts",
    "check_data_quality"
   ],
   "optional_tools": [
@@ -111,7 +115,7 @@
     "window_days": 180
    }
   },
-  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown.",
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
   "sections": [
    "Headline and risk assessment",
    "Usage signals",
@@ -119,6 +123,37 @@
    "Contract and commercial signals",
    "Relationship context",
    "Recommended actions",
+   "Data gaps and confidence"
+  ]
+ },
+ "qbr_prep": {
+  "description": "Quarterly business review: value delivered, service health and plan for the next quarter.",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_support_summary",
+   "get_opportunities",
+   "get_meeting_notes",
+   "get_note_conflicts",
+   "get_whitespace",
+   "check_data_quality"
+  ],
+  "optional_tools": [],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 90
+   }
+  },
+  "emphasis": "Usage performance per product against included volume, service quality and open tickets over the last quarter, commercial position and open opportunities, what the client said in notes versus what the data shows, and proposals for the next quarter. Raise every note_conflicts item with status conflict or unconfirmed as a question for the rep.",
+  "sections": [
+   "Headline",
+   "Performance and usage",
+   "Support and service",
+   "Commercial position",
+   "Notes versus data",
+   "Opportunities for next quarter",
+   "Questions and next steps",
    "Data gaps and confidence"
   ]
  }

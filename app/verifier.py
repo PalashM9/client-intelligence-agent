@@ -19,12 +19,12 @@ SOFT_SECTIONS = ("next step", "talking point", "question", "recommended")
 PREFIX = {"K": "contracts", "T": "ticket", "O": "opp", "N": "note", "U": "usage", "L": "contract_line"}
 
 
-_MAP = {"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2212": "-", "\u00a0": " ", "\u202f": " ",
-        "\u2009": " ", "\u2007": " ", "\u200b": "",
+_MAP = {"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2212": "-", "\u00a0": " ", "\u202f": " ", "\u2009": " ", "\u2007": " ", "\u200b": "",
         "\u3010": "[", "\u3011": "]", "\uff3b": "[", "\uff3d": "]"}
 
 
 def normalize_text(text):
+    """LLMs (notably gpt-oss) emit non-breaking hyphens and narrow no-break spaces; map them to ASCII so dates, ids and citations parse."""
     for k, r in _MAP.items():
         text = text.replace(k, r)
     return re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
