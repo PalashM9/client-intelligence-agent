@@ -1,0 +1,125 @@
+{
+ "renewal": {
+  "description": "Contract is coming up for renewal: position and what to propose.",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "optional_tools": [
+   "get_whitespace"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "emphasis": "Contract end date, notice deadline and what happens if nothing is done; ARR and change at last renewal; open renewal opportunity and its amount; usage vs included volume as the basis for pricing/scope; open support problems that could block signature.",
+  "sections": [
+   "Headline",
+   "Contract and renewal position",
+   "Usage and value delivered",
+   "Support health",
+   "Relationship context",
+   "Risks",
+   "Recommended proposal and talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ]
+ },
+ "meeting_prep": {
+  "description": "Meeting soon: what the rep needs to know.",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "optional_tools": [
+   "get_whitespace"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 90
+   }
+  },
+  "emphasis": "A short account snapshot, what was said in the latest meetings, open opportunities and their next steps, recent support issues, contract dates that matter, and good questions to ask.",
+  "sections": [
+   "Headline",
+   "Account snapshot",
+   "Latest from meetings",
+   "Open opportunities and contract dates",
+   "Support and usage signals",
+   "Questions to ask and talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ]
+ },
+ "upsell": {
+  "description": "Where can we grow this account (volume or new products)?",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_whitespace",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "optional_tools": [],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "emphasis": "Held products running close to or over included volume (volume upsell), ranked white-space products with evidence (segment fit, peer adoption, related products held), past lost or open opportunities for those products, and support problems that would undermine a pitch.",
+  "sections": [
+   "Headline",
+   "Volume growth on held products",
+   "New product opportunities",
+   "Existing pipeline",
+   "Blockers and risks",
+   "Talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ]
+ },
+ "at_risk": {
+  "description": "Is this account at risk, why, and what to do.",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_support_summary",
+   "get_opportunities",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "optional_tools": [
+   "get_whitespace"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown.",
+  "sections": [
+   "Headline and risk assessment",
+   "Usage signals",
+   "Support signals",
+   "Contract and commercial signals",
+   "Relationship context",
+   "Recommended actions",
+   "Data gaps and confidence"
+  ]
+ }
+}
