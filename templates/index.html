@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client intelligence agent</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2430;--mut:#6b7686;--line:#dde3ea;--acc:#1f5eff;--ok:#0a7d3b;--bad:#b3261e;--warn:#9a6700}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#101828;color:#fff;padding:.8rem 1.2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.1rem;margin:0}.pill{font-size:.75rem;padding:.15rem .6rem;border-radius:99px;background:#344054}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:1rem;padding:1rem;max-width:1500px;margin:auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}input,select,textarea{width:100%;padding:.5rem;border:1px solid var(--line);border-radius:6px;font:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:.55rem .9rem;font:inherit;cursor:pointer}button.sec{background:#e8ecf3;color:var(--ink)}button:disabled{opacity:.5}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.chk{display:flex;gap:.5rem;align-items:center;font-weight:400}.chk input{width:auto}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:.5rem .9rem;border:0;background:none;color:var(--mut);border-bottom:2px solid transparent;border-radius:0;cursor:pointer}.tab.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+.pane{display:none}.pane.on{display:block}
+.cite{display:inline-block;font-size:.72rem;background:#e8f0ff;color:#1b3fa0;border-radius:4px;padding:0 .35rem;margin:0 .1rem;cursor:pointer;white-space:nowrap}.cite.calc{background:#eef7ee;color:#1e6b34}
+.md h1{font-size:1.3rem;margin:.2rem 0 .8rem}.md h2{font-size:1.02rem;margin:1.1rem 0 .3rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}.md ul{margin:.3rem 0;padding-left:1.2rem}.md li{margin:.25rem 0}
+.md .unv{background:#fff4d6}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn)}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.85rem}th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f7f9fc}
+pre{background:#0f172a;color:#d6e2ff;padding:.8rem;border-radius:8px;overflow:auto;max-height:420px;font-size:.78rem}
+details{margin:.5rem 0;border:1px solid var(--line);border-radius:8px;padding:.4rem .7rem;background:#fff}summary{cursor:pointer;font-weight:600}
+.kpis{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}.kpi{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;min-width:120px}.kpi b{display:block;font-size:1.1rem}
+.tag{font-size:.72rem;padding:.05rem .45rem;border-radius:4px;background:#eef1f6}.tag.declining{background:#fde3e1;color:var(--bad)}.tag.growing{background:#dff3e6;color:var(--ok)}
+#pop{position:fixed;right:1rem;bottom:1rem;width:420px;max-height:50vh;overflow:auto;display:none;box-shadow:0 8px 30px #0003;z-index:9}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body>
+<header><h1>Client intelligence agent</h1><span class="pill" id="pMode">...</span><span class="pill" id="pAsOf"></span><span class="pill" id="pDb"></span></header>
+<div class="layout">
+<aside class="card">
+  <b>Generate a briefing</b>
+  <label for="client">Client (name or ID)</label>
+  <input id="client" list="clientList" placeholder="Halden Bet, Brenmoor League, C009 ..." autocomplete="off"><datalist id="clientList"></datalist>
+  <label for="trigger">Trigger</label><select id="trigger"></select>
+  <div class="mut" id="trigDesc" style="margin-top:.3rem"></div>
+  <label for="ctx">Rep context (optional)</label><textarea id="ctx" rows="3" placeholder="What did the rep say?"></textarea>
+  <label class="chk"><input type="checkbox" id="offline"> Offline template writer (no LLM)</label>
+  <div class="row"><button id="go">Generate briefing</button><button class="sec" id="explore">Explore data (no LLM)</button></div>
+  <label>Sample requests</label><div id="samples"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">
+  <b>Admin</b>
+  <div class="row"><button class="sec" id="reingest">Rebuild database from CSVs</button><button class="sec" id="loadEval">Show eval report</button></div>
+  <div id="adminMsg" class="mut" style="margin-top:.5rem"></div>
+</aside>
+<main class="card">
+  <div id="status" class="mut">Pick a client and a trigger, then click Generate briefing.</div>
+  <div class="tabs" id="tabs"></div>
+  <section class="pane on" id="p-briefing"></section>
+  <section class="pane" id="p-verify"></section>
+  <section class="pane" id="p-evidence"></section>
+  <section class="pane" id="p-trace"></section>
+  <section class="pane" id="p-issues"></section>
+  <section class="pane" id="p-history"></section>
+</main></div>
+<div id="pop" class="card"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['briefing','Briefing'],['verify','Verification'],['evidence','Evidence'],['trace','Plan & trace'],['issues','Data issues'],['history','History & eval']];
+let META=null, CUR=null;
+
+TABS.forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(k==='briefing'?' on':'');b.textContent=l;b.dataset.k=k;b.onclick=()=>show(k);$('tabs').appendChild(b)});
+function show(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));if(k==='issues')loadIssues();if(k==='history')loadHistory()}
+async function api(url,opt){const r=await fetch(url,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
+
+function md(text){
+  const lines=text.split('\n');let h='',inList=false;
+  const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([a-z_]+):([^\]\s]+)\]/g,(m,p,v)=>`<span class="cite ${p==='calc'?'calc':''}" data-id="${p}:${v}">${p}:${v}</span>`).replace(/⚠️ \[unverified\]/g,'<b class="warn">⚠️ unverified</b>');
+  for(const raw of lines){const l=raw.trimEnd();
+    if(/^\s*[-*] /.test(l)){if(!inList){h+='<ul>';inList=true}h+=`<li class="${l.includes('unverified')?'unv':''}">${inline(l.replace(/^\s*[-*] /,''))}</li>`;continue}
+    if(inList){h+='</ul>';inList=false}
+    if(/^### /.test(l))h+=`<h3>${inline(l.slice(4))}</h3>`;else if(/^## /.test(l))h+=`<h2>${inline(l.slice(3))}</h2>`;else if(/^# /.test(l))h+=`<h1>${inline(l.slice(2))}</h1>`;
+    else if(/^---+$/.test(l))h+='<hr>';else if(l.trim())h+=`<p>${inline(l)}</p>`}
+  if(inList)h+='</ul>';return h}
+
+document.addEventListener('click',async e=>{const c=e.target.closest('.cite');if(!c)return;const id=c.dataset.id,pop=$('pop');pop.style.display='block';
+  if(id.startsWith('calc:')){const t=id.slice(5);const ev=CUR&&Object.values(CUR.evidence).find(x=>x.tool===t);pop.innerHTML=`<b>${esc(id)}</b> <button class="sec" style="float:right" onclick="$('pop').style.display='none'">close</button><pre>${esc(JSON.stringify(ev?{warnings:ev.warnings,data:ev.data}:'tool not in this run',null,1))}</pre>`;return}
+  try{const j=await api('/api/row?id='+encodeURIComponent(id));pop.innerHTML=`<b>${esc(id)}</b> <span class="mut">(${j.table})</span><button class="sec" style="float:right" onclick="$('pop').style.display='none'">close</button><table>${Object.entries(j.row).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`}
+  catch(x){pop.innerHTML=`<b>${esc(id)}</b> ${esc(x.message)} <button class="sec" style="float:right" onclick="$('pop').style.display='none'">close</button>`}});
+
+function kv(o){return `<table>${Object.entries(o).filter(([k,v])=>typeof v!=='object'||v===null).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`}
+function tbl(rows,cols){if(!rows||!rows.length)return '<div class="mut">none</div>';return `<table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${typeof r[c]==='object'&&r[c]!==null?esc(JSON.stringify(r[c])):esc(r[c])}</td>`).join('')}</tr>`).join('')}</table>`}
+const json=o=>`<pre>${esc(JSON.stringify(o,null,1))}</pre>`;
+function renderTool(k,e){const d=e.data||{};let body='';
+  if(e.tool==='usage_trend')body=tbl(d.products.map(p=>({...p,trend:p.trend})),['product_id','trend','change_vs_last_year_pct','change_vs_previous_3m_pct','avg_last_3m','avg_same_3m_last_year','included_units_monthly','utilisation_pct','months_over_included_last_12','months_of_data','missing_months']);
+  else if(e.tool==='contract_status')body=d.in_force?kv(d.in_force)+'<b>Lines</b>'+tbl(d.in_force.lines,['line_id','product_id','annual_fee_eur','included_units_monthly','overage_rate_eur_per_unit'])+(d.pending_contracts.length?'<b>Pending</b>'+tbl(d.pending_contracts,['contract_id','start_date','end_date','arr_eur','status']):''):'<div class="bad">No contract in force</div>'+json(d);
+  else if(e.tool==='whitespace')body=tbl(d.candidates.map(c=>({...c,description:undefined,tickets_about_product:c.tickets_about_product.length})),['product_id','fit_score','segment_fit','peers_in_segment_holding','peers_in_segment_total','related_products_held','opportunities','tickets_about_product'])+`<div class="mut">${esc(d.score_formula)}</div>`;
+  else if(e.tool==='support_summary')body=kv(d)+'<b>By priority</b>'+json(d.by_priority)+'<b>By category</b>'+json(d.by_category)+'<b>Open tickets</b>'+tbl(d.open_tickets,['ticket_id','priority','category','subject','opened_date','age_days'])+'<b>Notable P1/P2</b>'+tbl(d.notable_p1_p2_in_window,['ticket_id','priority','category','subject','opened_date','csat_score']);
+  else if(e.tool==='opportunities')body=tbl(d.opportunities,['opp_id','opp_type','product_id','stage','amount_eur','expected_close_date','is_open','overdue','next_step']);
+  else if(e.tool==='meeting_notes')body=(d.notes.length?d.notes.map(n=>`<details><summary>${esc(n.note_id)} · ${esc(n.meeting_date)} · ${esc(n.title)}</summary><pre style="white-space:pre-wrap">${esc(n.body)}</pre></details>`).join(''):'<div class="mut">No notes on file</div>');
+  else if(e.tool==='data_quality')body=`<div class="kpis"><div class="kpi">Confidence<b>${esc(d.confidence)}</b></div><div class="kpi">Issues<b>${d.issue_count}</b></div></div>`+tbl(d.issues,['severity','type','detail']);
+  else if(e.tool==='client_profile')body=kv(d);else body=json(d);
+  const w=e.warnings&&e.warnings.length?`<div class="warn">${e.warnings.map(x=>'⚠ '+esc(x)).join('<br>')}</div>`:'';
+  return `<details ${['contract_status','usage_trend','data_quality'].includes(e.tool)?'open':''}><summary>${esc(e.tool)} <span class="mut">(${esc(k)})</span></summary>${w}${body}<details><summary>cite_ids (${(e.cite_ids||[]).length})</summary><div>${(e.cite_ids||[]).map(c=>`<span class="cite ${c.startsWith('calc')?'calc':''}" data-id="${esc(c)}">${esc(c)}</span>`).join(' ')}</div></details><details><summary>raw JSON</summary>${json(e)}</details></details>`}
+function renderEvidence(ev){return Object.entries(ev).filter(([k])=>k!=='resolve_client').map(([k,e])=>renderTool(k,e)).join('')}
+
+function renderVerify(r){const v=r.verification;if(!v)return '';const vt=a=>a&&a.length?tbl(a.map(x=>({line:x.line,type:x.type,detail:x.detail,text:x.text.slice(0,140)})),['line','type','detail','text']):'<div class="mut">none</div>';
+  return `<div class="kpis"><div class="kpi">Final status<b class="${v.ok?'ok':'bad'}">${v.ok?'PASSED':'ISSUES'}</b></div><div class="kpi">Numbers checked<b>${v.numbers_checked}</b></div><div class="kpi">First-draft violations<b>${v.first_pass_violations.length}</b></div><div class="kpi">Repaired by model<b>${v.repaired}</b></div><div class="kpi">Lines removed<b>${v.removed_lines.length}</b></div></div>
+  <p class="mut">Policy: unsupported numbers, dates or citation IDs are removed after one repair attempt; uncited lines are kept but marked unverified.</p>
+  <h3>First-draft violations</h3>${vt(v.first_pass_violations)}<h3>Remaining violations</h3>${vt(v.violations)}<h3>Removed lines</h3>${v.removed_lines.length?'<ul>'+v.removed_lines.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<div class="mut">none</div>'}`}
+function renderTrace(r){const p=r.plan||{};return `<h3>Plan</h3>${kv({planner:p.planner,trigger:p.trigger,focus:p.focus,emphasis:p.emphasis})}<div><b>Tools</b> ${(p.tools||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div><div style="margin-top:.4rem"><b>Sections</b> ${(p.sections||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div>${(p.questions_to_resolve||[]).length?'<h4>Questions to resolve</h4><ul>'+p.questions_to_resolve.map(q=>`<li>${esc(q)}</li>`).join('')+'</ul>':''}
+  <h3>Trace</h3>${tbl((r.trace||[]).map(t=>({step:t.step,seconds:t.seconds??'',detail:JSON.stringify(Object.fromEntries(Object.entries(t).filter(([k])=>!['step','seconds'].includes(k))))})),['step','seconds','detail'])}<div class="mut">Total ${r.total_seconds??''} s</div>`}
+
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function renderRun(r,label){CUR=r;const v=r.verification;
+  $('status').innerHTML=`<b>${esc(label||r.client_name+' · '+r.trigger)}</b> ${v?`· <span class="${v.ok?'ok':'bad'}">verification ${v.ok?'passed':'issues found'}</span>`:''} · mode ${esc(r.mode||'')} · ${r.total_seconds??''} s ${r.output_dir?'· saved to '+esc(r.output_dir):''}`;
+  $('p-briefing').innerHTML=`<div class="row" style="margin:0 0 .8rem"><button class="sec" id="dlB">Download briefing.md</button><button class="sec" id="dlE">Download evidence.json</button><button class="sec" onclick="navigator.clipboard.writeText(CUR.briefing)">Copy markdown</button></div><div class="md">${md(r.briefing)}</div><p class="mut">Click any citation chip to see the source row or tool output.</p>`;
+  $('dlB').onclick=()=>dl('briefing.md',r.briefing,'text/markdown');$('dlE').onclick=()=>dl('evidence.json',JSON.stringify(r.evidence,null,1),'application/json');
+  $('p-verify').innerHTML=renderVerify(r);$('p-evidence').innerHTML=renderEvidence(r.evidence);$('p-trace').innerHTML=renderTrace(r);show('briefing')}
+
+async function loadIssues(){const rows=await api('/api/issues');$('p-issues').innerHTML=`<div class="mut">Everything the ingest step found while cleaning the CSVs (${rows.length}).</div>`+tbl(rows,['severity','table_name','record_key','client_id','issue_type','detail'])}
+async function loadHistory(){const rs=await api('/api/runs');$('p-history').innerHTML=`<h3>Saved runs</h3>`+(rs.length?`<table><tr><th>Run</th><th>Saved</th><th></th></tr>${rs.map(r=>`<tr><td>${esc(r.name)}</td><td>${new Date(r.modified*1000).toLocaleString()}</td><td><button class="sec" data-run="${esc(r.name)}">Open</button></td></tr>`).join('')}</table>`:'<div class="mut">No runs yet.</div>')+'<div id="evalOut"></div>';
+  document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const j=await api('/api/runs/'+b.dataset.run);renderRun({...j,client_name:b.dataset.run,trigger:'',mode:'saved'},'Saved run '+b.dataset.run)})}
+
+async function generate(){const btn=$('go');btn.disabled=true;btn.innerHTML='<span class="spin"></span> Working...';$('status').textContent='Running planner, tools, writer and verifier...';
+  try{renderRun(await api('/api/briefing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:$('client').value,trigger:$('trigger').value,rep_context:$('ctx').value,offline:$('offline').checked})}))}
+  catch(e){$('status').innerHTML=`<span class="bad">${esc(e.message)}</span>`}finally{btn.disabled=false;btn.textContent='Generate briefing'}}
+async function explore(){try{$('status').textContent='Running deterministic tools...';const j=await api('/api/explore/'+encodeURIComponent($('client').value));CUR={evidence:j.evidence};
+  $('status').innerHTML=`<b>Explore: ${esc(j.client.client_name)}</b> · deterministic tools only, no LLM`;$('p-evidence').innerHTML=renderEvidence(j.evidence);show('evidence')}catch(e){$('status').innerHTML=`<span class="bad">${esc(e.message)}</span>`}}
+
+(async()=>{META=await api('/api/meta');$('pMode').textContent=META.mode==='llm'?'Groq: '+META.model:'Offline mode (no GROQ_API_KEY)';$('pAsOf').textContent='as of '+META.as_of;$('pDb').textContent=META.clients.length+' clients';
+  if(META.mode!=='llm'){$('offline').checked=true}
+  $('clientList').innerHTML=META.clients.flatMap(c=>[`<option value="${esc(c.client_name)}">${c.client_id} · ${esc(c.segment)}</option>`]).join('');
+  $('trigger').innerHTML=Object.keys(META.triggers).map(t=>`<option>${t}</option>`).join('');
+  const td=()=>{const t=META.triggers[$('trigger').value];$('trigDesc').textContent=t.description+' Tools: '+t.tools.join(', ')};$('trigger').onchange=td;td();
+  $('samples').innerHTML=META.samples.map((s,i)=>`<button class="sec" style="display:block;width:100%;text-align:left;margin:.25rem 0" data-i="${i}">${esc(s.client)} · ${esc(s.trigger)}</button>`).join('');
+  document.querySelectorAll('#samples button').forEach(b=>b.onclick=()=>{const s=META.samples[b.dataset.i];$('client').value=s.client;$('trigger').value=s.trigger;$('ctx').value=s.rep_context||'';td()});
+  $('go').onclick=generate;$('explore').onclick=explore;
+  $('reingest').onclick=async()=>{if(!confirm('Rebuild the SQLite database from the CSV files in data/?'))return;try{const j=await api('/api/ingest',{method:'POST'});$('adminMsg').textContent='Rebuilt: '+Object.entries(j.counts).map(([k,v])=>k+' '+v).join(', ')}catch(e){$('adminMsg').textContent=e.message}};
+  $('loadEval').onclick=async()=>{const j=await api('/api/eval');show('history');await loadHistory();$('evalOut').innerHTML='<h3>Evaluation report</h3><pre style="white-space:pre-wrap">'+esc(j.report)+'</pre>'}})();
+</script></body></html>
