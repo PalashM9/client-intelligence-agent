@@ -1,0 +1,439 @@
+{
+ "resolve_client": {
+  "tool": "resolve_client",
+  "client_id": "C003",
+  "data": {
+   "status": "ok",
+   "client_id": "C003",
+   "client_name": "Brenmoor Football League",
+   "confidence": 1.0,
+   "candidates": []
+  },
+  "cite_ids": [
+   "clients:C003"
+  ],
+  "warnings": []
+ },
+ "get_client_profile": {
+  "tool": "client_profile",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "client_id": "C003",
+   "client_name": "Brenmoor Football League",
+   "segment": "League/Federation",
+   "country": "NL",
+   "account_owner": "Tomas Ferreira",
+   "customer_since": "2020-08-01",
+   "tier": "Core"
+  },
+  "cite_ids": [
+   "clients:C003",
+   "calc:client_profile"
+  ],
+  "warnings": []
+ },
+ "get_contract_status": {
+  "tool": "contract_status",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "in_force": {
+    "contract_id": "K-0005",
+    "client_id": "C003",
+    "contract_type": "renewal",
+    "start_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "term_months": 36,
+    "auto_renew": "N",
+    "notice_period_days": 90,
+    "arr_eur": 235000,
+    "currency": "EUR",
+    "status": "active",
+    "signed_date": "2023-11-27",
+    "days_to_end": 60,
+    "notice_deadline": "2026-10-02",
+    "days_to_notice_deadline": -30,
+    "notice_deadline_passed": true,
+    "renewal_mechanics": "Does not auto-renew; ends on the end date unless a renewal is signed.",
+    "lines": [
+     {
+      "line_id": "L-00015",
+      "contract_id": "K-0005",
+      "product_id": "STREAM",
+      "annual_fee_eur": 110000.0,
+      "included_units_monthly": 600.0,
+      "overage_rate_eur_per_unit": 55.0
+     },
+     {
+      "line_id": "L-00016",
+      "contract_id": "K-0005",
+      "product_id": "STATS_ARCHIVE",
+      "annual_fee_eur": 40000.0,
+      "included_units_monthly": 200.0,
+      "overage_rate_eur_per_unit": 50.0
+     },
+     {
+      "line_id": "L-00017",
+      "contract_id": "K-0005",
+      "product_id": "INTEGRITY",
+      "annual_fee_eur": 50000.0,
+      "included_units_monthly": 300.0,
+      "overage_rate_eur_per_unit": 30.0
+     },
+     {
+      "line_id": "L-00018",
+      "contract_id": "K-0005",
+      "product_id": "FAN_INSIGHTS",
+      "annual_fee_eur": 35000.0,
+      "included_units_monthly": 25.0,
+      "overage_rate_eur_per_unit": 400.0
+     }
+    ],
+    "line_fee_sum_eur": 235000
+   },
+   "pending_contracts": [],
+   "previous_contract": null,
+   "stale_active_contracts": []
+  },
+  "cite_ids": [
+   "contract_line:L-00015",
+   "contract_line:L-00016",
+   "contract_line:L-00017",
+   "contract_line:L-00018",
+   "contracts:K-0005",
+   "calc:contract_status"
+  ],
+  "warnings": []
+ },
+ "get_usage_trend": {
+  "tool": "usage_trend",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "last_complete_month": "2026-10",
+   "recent_window_months": 3,
+   "history_window_months": 12,
+   "products": [
+    {
+     "product_id": "FAN_INSIGHTS",
+     "product_name": "Fan Engagement Analytics",
+     "usage_unit": "active dashboard users",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 18.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 16.7,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 17.7,
+     "change_vs_last_year_pct": 7.8,
+     "change_vs_previous_3m_pct": 1.7,
+     "included_units_monthly": 25.0,
+     "utilisation_pct": 72.0,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 18.0,
+      "2026-06": 17.0,
+      "2026-07": 18.0,
+      "2026-08": 18.0,
+      "2026-09": 18.0,
+      "2026-10": 18.0
+     },
+     "summary": "FAN_INSIGHTS: average of last 3 months 18.0 vs 16.7 in the same 3 months last year (7.8%) and 17.7 in the previous 3 months (1.7%); trend stable"
+    },
+    {
+     "product_id": "INTEGRITY",
+     "product_name": "Integrity Monitoring",
+     "usage_unit": "matches monitored",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 261.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 254.0,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 210.3,
+     "change_vs_last_year_pct": 3.0,
+     "change_vs_previous_3m_pct": 24.4,
+     "included_units_monthly": 300.0,
+     "utilisation_pct": 87.2,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 248.0,
+      "2026-06": 197.0,
+      "2026-07": 186.0,
+      "2026-08": 244.0,
+      "2026-09": 279.0,
+      "2026-10": 262.0
+     },
+     "summary": "INTEGRITY: average of last 3 months 261.7 vs 254.0 in the same 3 months last year (3.0%) and 210.3 in the previous 3 months (24.4%); trend stable"
+    },
+    {
+     "product_id": "STATS_ARCHIVE",
+     "product_name": "Historical Stats Archive",
+     "usage_unit": "queries (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 158.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 149.3,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 125.3,
+     "change_vs_last_year_pct": 6.3,
+     "change_vs_previous_3m_pct": 26.7,
+     "included_units_monthly": 200.0,
+     "utilisation_pct": 79.3,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 144.0,
+      "2026-06": 117.0,
+      "2026-07": 115.0,
+      "2026-08": 148.0,
+      "2026-09": 162.0,
+      "2026-10": 166.0
+     },
+     "summary": "STATS_ARCHIVE: average of last 3 months 158.7 vs 149.3 in the same 3 months last year (6.3%) and 125.3 in the previous 3 months (26.7%); trend stable"
+    },
+    {
+     "product_id": "STREAM",
+     "product_name": "Live Streaming",
+     "usage_unit": "streamed hours",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 430.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 556.3,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 347.3,
+     "change_vs_last_year_pct": -22.6,
+     "change_vs_previous_3m_pct": 24.0,
+     "included_units_monthly": 600.0,
+     "utilisation_pct": 71.8,
+     "months_over_included_last_12": 1,
+     "months_over_included_list": [
+      "2025-12"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "declining",
+     "last_6_months": {
+      "2026-05": 394.0,
+      "2026-06": 345.0,
+      "2026-07": 303.0,
+      "2026-08": 412.0,
+      "2026-09": 445.0,
+      "2026-10": 435.0
+     },
+     "summary": "STREAM: average of last 3 months 430.7 vs 556.3 in the same 3 months last year (-22.6%) and 347.3 in the previous 3 months (24.0%); trend declining"
+    }
+   ],
+   "trend_threshold_pct": 10.0
+  },
+  "cite_ids": [
+   "usage:U-00205",
+   "usage:U-00206",
+   "usage:U-00207",
+   "usage:U-00208",
+   "usage:U-00209",
+   "usage:U-00210",
+   "usage:U-00211",
+   "usage:U-00212",
+   "usage:U-00213",
+   "usage:U-00214",
+   "usage:U-00215",
+   "usage:U-00216",
+   "usage:U-00217",
+   "usage:U-00218",
+   "usage:U-00219",
+   "usage:U-00220",
+   "usage:U-00221",
+   "usage:U-00222",
+   "usage:U-00223",
+   "usage:U-00224",
+   "usage:U-00225",
+   "usage:U-00226",
+   "usage:U-00227",
+   "usage:U-00228",
+   "usage:U-00229",
+   "usage:U-00230",
+   "usage:U-00231",
+   "usage:U-00232",
+   "usage:U-00233",
+   "usage:U-00234",
+   "usage:U-00235",
+   "usage:U-00236",
+   "usage:U-00237",
+   "usage:U-00238",
+   "usage:U-00239",
+   "usage:U-00240",
+   "usage:U-00241",
+   "usage:U-00242",
+   "usage:U-00243",
+   "usage:U-00244",
+   "usage:U-00245",
+   "usage:U-00246",
+   "usage:U-00247",
+   "usage:U-00248",
+   "usage:U-00249",
+   "usage:U-00250",
+   "usage:U-00251",
+   "usage:U-00252",
+   "usage:U-00253",
+   "usage:U-00254",
+   "usage:U-00255",
+   "usage:U-00256",
+   "usage:U-00257",
+   "usage:U-00258",
+   "usage:U-00259",
+   "usage:U-00260",
+   "usage:U-00261",
+   "usage:U-00262",
+   "usage:U-00263",
+   "usage:U-00264",
+   "calc:usage_trend"
+  ],
+  "warnings": []
+ },
+ "get_support_summary": {
+  "tool": "support_summary",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "window_days": 180,
+   "tickets_all_time": 20,
+   "tickets_in_window": 5,
+   "tickets_previous_window": 5,
+   "change_vs_previous_window_pct": 0.0,
+   "by_priority": {
+    "P2": 2,
+    "P3": 2,
+    "P4": 1
+   },
+   "by_category": {
+    "Feature request": 1,
+    "Integration": 2,
+    "Outage": 2
+   },
+   "p1_in_window": 0,
+   "avg_csat_window": 3.75,
+   "csat_responses_window": 4,
+   "avg_csat_previous_window": 4.67,
+   "open_tickets": [],
+   "notable_p1_p2_in_window": [
+    {
+     "ticket_id": "T-0222",
+     "priority": "P2",
+     "category": "Outage",
+     "subject": "Stream buffering on mobile app for second-division matches",
+     "opened_date": "2026-05-14",
+     "csat_score": 3.0
+    },
+    {
+     "ticket_id": "T-0243",
+     "priority": "P2",
+     "category": "Outage",
+     "subject": "Feed unavailable for 20 minutes",
+     "opened_date": "2026-07-19",
+     "csat_score": null
+    }
+   ]
+  },
+  "cite_ids": [
+   "ticket:T-0222",
+   "ticket:T-0243",
+   "calc:support_summary"
+  ],
+  "warnings": []
+ },
+ "get_opportunities": {
+  "tool": "opportunities",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "opportunities": [
+    {
+     "opp_id": "O-0003",
+     "client_id": "C003",
+     "opp_type": "renewal",
+     "product_id": null,
+     "stage": "Proposal",
+     "amount_eur": 258500,
+     "created_date": "2026-08-01",
+     "expected_close_date": "2026-12-15",
+     "owner": "Tomas Ferreira",
+     "next_step": "Awaiting client board approval",
+     "is_open": true,
+     "days_to_expected_close": 44,
+     "overdue": false
+    }
+   ]
+  },
+  "cite_ids": [
+   "opp:O-0003",
+   "calc:opportunities"
+  ],
+  "warnings": []
+ },
+ "get_meeting_notes": {
+  "tool": "meeting_notes",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "notes": [
+    {
+     "note_id": "N-007",
+     "meeting_date": "2026-04-02",
+     "author": "Tomas Ferreira",
+     "title": "Integrity review",
+     "body": "# Integrity review: Brenmoor Football League\n\nDate: 2026-04-02\nAuthor: Tomas Ferreira\n\nAttendees: Brenmoor integrity officer, Tomas Ferreira, integrity analyst.\n\n- Reviewed alert volumes for the season; two cases escalated to the league disciplinary panel.\n- League happy with reporting format.\n\nActions: none.",
+     "age_days": 213
+    },
+    {
+     "note_id": "N-006",
+     "meeting_date": "2026-09-18",
+     "author": "Tomas Ferreira",
+     "title": "Relationship lunch",
+     "body": "# Relationship lunch: Brenmoor League\n\nDate: 2026-09-18\nAuthor: Tomas Ferreira\n\nAttendees: Brenmoor commercial director, Tomas Ferreira.\n\n- Commercial director said streaming usage is \"up massively\" since they moved all second-division matches onto our streams this season, and they are delighted.\n- Renewal \"basically agreed\" at around +10%, pending their board.\n- Integrity alerts continue to be valued by the league.\n\nActions: Tomas to send renewal paperwork.",
+     "age_days": 44
+    }
+   ]
+  },
+  "cite_ids": [
+   "note:N-006",
+   "note:N-007",
+   "calc:meeting_notes"
+  ],
+  "warnings": []
+ },
+ "check_data_quality": {
+  "tool": "data_quality",
+  "client_id": "C003",
+  "as_of": "2026-11-01",
+  "data": {
+   "issues": [],
+   "issue_count": 0,
+   "usage_months_on_record": 24,
+   "confidence": "high",
+   "confidence_rule": "low if 2+ high issues; medium if 1 high or 3+ medium; else high"
+  },
+  "cite_ids": [
+   "calc:data_quality"
+  ],
+  "warnings": []
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "plan": {
+  "trigger": "renewal",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline",
+   "Contract and renewal position",
+   "Usage and value delivered",
+   "Support health",
+   "Relationship context",
+   "Risks",
+   "Recommended proposal and talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Contract end date, notice deadline and what happens if nothing is done; ARR and change at last renewal; open renewal opportunity and its amount; usage vs included volume as the basis for pricing/scope; open support problems that could block signature.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_opportunities",
+    "get_support_summary",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.014
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.023
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.015
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 2.76,
+   "tokens": {
+    "prompt": 3231,
+    "completion": 1688
+   }
+  },
+  {
+   "step": "repair",
+   "error": "Groq call failed: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0fxagheep4s5sph3zxh0n2s` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3731, Req"
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 15,
+   "repaired": false,
+   "final_violations": 15,
+   "lines_removed": 3
+  }
+ ],
+ "verification": {
+  "ok": false,
+  "numbers_checked": 41,
+  "violations": [
+   {
+    "line": 18,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Product | Included units / month | Avg usage last 3 m | Utilisation % | Trend |"
+   },
+   {
+    "line": 25,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "All products are operating **under** their contracted volumes except the single over-usage month for STREAM, indicating the current pricing scope remains appropriate."
+   },
+   {
+    "line": 28,
+    "type": "unsupported_number",
+    "detail": "2026",
+    "text": "- 180-day window: 5 tickets opened, 0 open now; P2 priority tickets **T-0222** (stream buffering) and **T-0243** (feed unavailable) recorded in 2026 ([ticket:T-0222][ticket:T-0243])."
+   },
+   {
+    "line": 29,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Both tickets are outage-related, with CSAT scores of 3.0 for T-0222 and no score for T-0243, potentially signalling dissatisfaction."
+   },
+   {
+    "line": 34,
+    "type": "unsupported_number",
+    "detail": "09",
+    "text": "- Recent meeting notes (09-18-2026) indicate the commercial director feels streaming usage is \u201cup massively\u201d and that the renewal is \u201cbasically agreed\u201d at roughly **+10 %**, pending board approval ([note:N-006])."
+   },
+   {
+    "line": 34,
+    "type": "unsupported_number",
+    "detail": "2026",
+    "text": "- Recent meeting notes (09-18-2026) indicate the commercial director feels streaming usage is \u201cup massively\u201d and that the renewal is \u201cbasically agreed\u201d at roughly **+10 %**, pending board approval ([note:N-006])."
+   },
+   {
+    "line": 35,
+    "type": "unsupported_number",
+    "detail": "2026",
+    "text": "- Earlier integrity review (04-02-2026) shows the league is happy with alert reporting and has no pending actions ([note:N-007])."
+   },
+   {
+    "line": 39,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Outage tickets** (T-0222, T-0243) could be raised by the league as a barrier to signing if not fully resolved."
+   },
+   {
+    "line": 41,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Lack of historical contract change data makes it hard to benchmark the **+10 %** renewal uplift mentioned in notes."
+   },
+   {
+    "line": 45,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Propose a modest uplift (\u2248 +10 %) aligned with the commercial director\u2019s expectation, citing the **\u20ac258,500** renewal amount as a concrete figure."
+   },
+   {
+    "line": 50,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "1. Confirm with the league whether they intend to **extend** the contract past 2026-12-31 despite the missed notice deadline."
+   },
+   {
+    "line": 51,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "2. Provide a **formal renewal proposal** reflecting the \u20ac258,500 amount and any agreed uplift."
+   },
+   {
+    "line": 56,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- No previous contract record; cannot quantify ARR change since last renewal."
+   },
+   {
+    "line": 57,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Usage data is complete for the past 24 months; no missing months reported."
+   },
+   {
+    "line": 58,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Support data shows no open tickets, but CSAT scores are modest (3.75)."
+   }
+  ],
+  "first_pass_violations": [
+   {
+    "line": 18,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Product | Included units / month | Avg usage last 3 m | Utilisation % | Trend |"
+   },
+   {
+    "line": 25,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "All products are operating **under** their contracted volumes except the single over-usage month for STREAM, indicating the current pricing scope remains appropriate."
+   },
+   {
+    "line": 28,
+    "type": "unsupported_number",
+    "detail": "2026",
+    "text": "- 180-day window: 5 tickets opened, 0 open now; P2 priority tickets **T-0222** (stream buffering) and **T-0243** (feed unavailable) recorded in 2026 ([ticket:T-0222][ticket:T-0243])."
+   },
+   {
+    "line": 29,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Both tickets are outage-related, with CSAT scores of 3.0 for T-0222 and no score for T-0243, potentially signalling dissatisfaction."
+   },
+   {
+    "line": 34,
+    "type": "unsupported_number",
+    "detail": "09",
+    "text": "- Recent meeting notes (09-18-2026) indicate the commercial director feels streaming usage is \u201cup massively\u201d and that the renewal is \u201cbasically agreed\u201d at roughly **+10 %**, pending board approval ([note:N-006])."
+   },
+   {
+    "line": 34,
+    "type": "unsupported_number",
+    "detail": "2026",
+    "text": "- Recent meeting notes (09-18-2026) indicate the commercial director feels streaming usage is \u201cup massively\u201d and that the renewal is \u201cbasically agreed\u201d at roughly **+10 %**, pending board approval ([note:N-006])."
+   },
+   {
+    "line": 35,
+    "type": "unsupported_number",
+    "detail": "2026",
+    "text": "- Earlier integrity review (04-02-2026) shows the league is happy with alert reporting and has no pending actions ([note:N-007])."
+   },
+   {
+    "line": 39,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Outage tickets** (T-0222, T-0243) could be raised by the league as a barrier to signing if not fully resolved."
+   },
+   {
+    "line": 41,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Lack of historical contract change data makes it hard to benchmark the **+10 %** renewal uplift mentioned in notes."
+   },
+   {
+    "line": 45,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Propose a modest uplift (\u2248 +10 %) aligned with the commercial director\u2019s expectation, citing the **\u20ac258,500** renewal amount as a concrete figure."
+   },
+   {
+    "line": 50,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "1. Confirm with the league whether they intend to **extend** the contract past 2026-12-31 despite the missed notice deadline."
+   },
+   {
+    "line": 51,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "2. Provide a **formal renewal proposal** reflecting the \u20ac258,500 amount and any agreed uplift."
+   },
+   {
+    "line": 56,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- No previous contract record; cannot quantify ARR change since last renewal."
+   },
+   {
+    "line": 57,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Usage data is complete for the past 24 months; no missing months reported."
+   },
+   {
+    "line": 58,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- Support data shows no open tickets, but CSAT scores are modest (3.75)."
+   }
+  ],
+  "repaired": false,
+  "removed_lines": [
+   "- 180-day window: 5 tickets opened, 0 open now; P2 priority tickets **T-0222** (stream buffering) and **T-0243** (feed unavailable) recorded in 2026 ([ticket:T-0222][ticket:T-0243]).",
+   "- Recent meeting notes (09-18-2026) indicate the commercial director feels streaming usage is \u201cup massively\u201d and that the renewal is \u201cbasically agreed\u201d at roughly **+10 %**, pending board approval ([note:N-006]).",
+   "- Earlier integrity review (04-02-2026) shows the league is happy with alert reporting and has no pending actions ([note:N-007])."
+  ]
+ },
+ "total_seconds": 15.04,
+ "run_at": "2026-12-25T16:14:31"
+}

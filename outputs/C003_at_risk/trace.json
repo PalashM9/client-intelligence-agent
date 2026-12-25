@@ -1,0 +1,142 @@
+{
+ "plan": {
+  "trigger": "at_risk",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_support_summary",
+   "get_opportunities",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline and risk assessment",
+   "Usage signals",
+   "Support signals",
+   "Contract and commercial signals",
+   "Relationship context",
+   "Recommended actions",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_support_summary",
+    "get_opportunities",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.008
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.011
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.02
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 2.33,
+   "tokens": {
+    "prompt": 3318,
+    "completion": 1543
+   }
+  },
+  {
+   "step": "repair",
+   "error": "Groq call failed: HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0fxagheep4s5sph3zxh0n2s` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3725, Req"
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 2,
+   "repaired": false,
+   "final_violations": 2,
+   "lines_removed": 0
+  }
+ ],
+ "verification": {
+  "ok": false,
+  "numbers_checked": 30,
+  "violations": [
+   {
+    "line": 16,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Notable outages**:"
+   },
+   {
+    "line": 42,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Missing information**: no explicit competitor trial data, no formal downgrade request, and the meeting note\u2019s usage claim is not quantified."
+   }
+  ],
+  "first_pass_violations": [
+   {
+    "line": 16,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Notable outages**:"
+   },
+   {
+    "line": 42,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Missing information**: no explicit competitor trial data, no formal downgrade request, and the meeting note\u2019s usage claim is not quantified."
+   }
+  ],
+  "repaired": false,
+  "removed_lines": []
+ },
+ "total_seconds": 14.65,
+ "run_at": "2026-12-25T16:24:23"
+}
