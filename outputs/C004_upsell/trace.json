@@ -1,0 +1,216 @@
+{
+ "plan": {
+  "trigger": "upsell",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_whitespace",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline",
+   "Volume growth on held products",
+   "New product opportunities",
+   "Existing pipeline",
+   "Blockers and risks",
+   "Talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Held products running close to or over included volume (volume upsell), ranked white-space products with evidence (segment fit, peer adoption, related products held), past lost or open opportunities for those products, and support problems that would undermine a pitch.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_whitespace",
+    "get_opportunities",
+    "get_support_summary",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.006
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.008
+  },
+  {
+   "step": "tool:get_whitespace",
+   "args": {},
+   "seconds": 0.016
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.01
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.009
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 1.75,
+   "tokens": {
+    "prompt": 2620,
+    "completion": 1139
+   }
+  },
+  {
+   "step": "repair",
+   "seconds": 1.99,
+   "tokens": {
+    "prompt": 3455,
+    "completion": 1341
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 12,
+   "repaired": true,
+   "final_violations": 2,
+   "lines_removed": 1
+  }
+ ],
+ "verification": {
+  "ok": false,
+  "numbers_checked": 24,
+  "violations": [
+   {
+    "line": 15,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Product | Fit Score | Segment Fit | Peer Adoption | Related Held Products |"
+   },
+   {
+    "line": 28,
+    "type": "unsupported_number",
+    "detail": "48",
+    "text": "- **Opportunity O-0004** \u2013 Live Match Data Feed, Closed Won, amount EUR 48 000, signed 2026-08-09 [opp:O-0004]."
+   }
+  ],
+  "first_pass_violations": [
+   {
+    "line": 15,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Product | Fit Score | Segment Fit | Peer Adoption | Related Held Products |"
+   },
+   {
+    "line": 17,
+    "type": "unsupported_number",
+    "detail": "100",
+    "text": "| Match Visualisation Widgets | 5.0 | true | 2/2 peers (100 %) | LIVE_DATA |"
+   },
+   {
+    "line": 17,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Match Visualisation Widgets | 5.0 | true | 2/2 peers (100 %) | LIVE_DATA |"
+   },
+   {
+    "line": 18,
+    "type": "unsupported_number",
+    "detail": "100",
+    "text": "| Historical Stats Archive | 4.0 | true | 2/2 peers (100 %) | \u2013 |"
+   },
+   {
+    "line": 18,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Historical Stats Archive | 4.0 | true | 2/2 peers (100 %) | \u2013 |"
+   },
+   {
+    "line": 19,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| In-play Odds Feed | 1.0 | false | 0/2 peers (0 %) | LIVE_DATA |"
+   },
+   {
+    "line": 20,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Pre-match Odds Feed | 0.0 | false | 0/2 peers (0 %) | \u2013 |"
+   },
+   {
+    "line": 21,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Live Streaming | 0.0 | false | 0/2 peers (0 %) | \u2013 |"
+   },
+   {
+    "line": 22,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Fan Engagement Analytics | 0.0 | false | 0/2 peers (0 %) | \u2013 |"
+   },
+   {
+    "line": 23,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "| Integrity Monitoring | 0.0 | false | 0/2 peers (0 %) | \u2013 |"
+   },
+   {
+    "line": 28,
+    "type": "unsupported_number",
+    "detail": "48",
+    "text": "- **Opportunity O-0004** \u2013 Live Match Data Feed, Closed Won, amount EUR 48 000, signed 2026-08-09 [opp:O-0004]."
+   },
+   {
+    "line": 37,
+    "type": "unsupported_number",
+    "detail": "66.9",
+    "text": "- Highlight the strong utilisation headroom (66.9 % of included volume still available) and the recent upward usage trend [calc:usage_trend]."
+   }
+  ],
+  "repaired": true,
+  "removed_lines": [
+   "- **Opportunity O-0004** \u2013 Live Match Data Feed, Closed Won, amount EUR 48 000, signed 2026-08-09 [opp:O-0004]."
+  ]
+ },
+ "total_seconds": 3.77,
+ "run_at": "2026-12-25T17:11:44"
+}

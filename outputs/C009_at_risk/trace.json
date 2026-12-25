@@ -1,0 +1,221 @@
+{
+ "plan": {
+  "trigger": "at_risk",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_support_summary",
+   "get_opportunities",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline and risk assessment",
+   "Usage signals",
+   "Support signals",
+   "Contract and commercial signals",
+   "Relationship context",
+   "Recommended actions",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_support_summary",
+    "get_opportunities",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.013
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.006
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.016
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 1.72,
+   "tokens": {
+    "prompt": 3689,
+    "completion": 1157
+   }
+  },
+  {
+   "step": "repair",
+   "seconds": 21.27,
+   "tokens": {
+    "prompt": 4651,
+    "completion": 1330
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 11,
+   "repaired": true,
+   "final_violations": 5,
+   "lines_removed": 2
+  }
+ ],
+ "verification": {
+  "ok": false,
+  "numbers_checked": 44,
+  "violations": [
+   {
+    "line": 23,
+    "type": "unsupported_number",
+    "detail": "564",
+    "text": "- Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days away). ARR = EUR 564 000. [calc:contract_status]"
+   },
+   {
+    "line": 25,
+    "type": "unsupported_number",
+    "detail": "2025",
+    "text": "- Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0008][opp:O-0007]"
+   },
+   {
+    "line": 43,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Missing qualitative signals:** No explicit churn or downgrade indicators from CRM or recent meetings."
+   },
+   {
+    "line": 44,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Support CSAT:** Only one CSAT response in the window, limiting reliability of the satisfaction trend."
+   },
+   {
+    "line": 45,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Future usage forecasts:** No predictive data provided; trends are based on past 12-month history only."
+   }
+  ],
+  "first_pass_violations": [
+   {
+    "line": 8,
+    "type": "unsupported_number",
+    "detail": "628.7",
+    "text": "- **Live Match Data Feed:** avg last 3 months = 5 628.7 (up 12.5 % YoY, up 26.6 % vs prior 3 months); trend = growing. Utilisation = 93.8 % of included units. [calc:usage_trend]"
+   },
+   {
+    "line": 9,
+    "type": "unsupported_number",
+    "detail": "657.0",
+    "text": "- **In-play Odds Feed:** avg last 3 months = 1 657.0 (up 22.5 % YoY, up 28.5 % vs prior 3 months); trend = growing. Utilisation = 115.1 % of included units. [calc:usage_trend]"
+   },
+   {
+    "line": 13,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "All products show a \u201cgrowing\u201d trend per the usage_trend tool, with positive year-over-year and quarter-over-quarter changes."
+   },
+   {
+    "line": 20,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "Support volume has fallen, severity is low, and satisfaction remains moderate."
+   },
+   {
+    "line": 23,
+    "type": "unsupported_number",
+    "detail": "564",
+    "text": "- Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days away). ARR = EUR 564 000. [calc:contract_status]"
+   },
+   {
+    "line": 25,
+    "type": "unsupported_number",
+    "detail": "2025",
+    "text": "- Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0007][opp:O-0008]"
+   },
+   {
+    "line": 27,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "No downgrade or termination notices are present."
+   },
+   {
+    "line": 33,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "No competitor trial or scope-reduction signals appear in the notes."
+   },
+   {
+    "line": 43,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Missing qualitative signals:** No explicit churn or downgrade indicators from CRM or recent meetings; the meeting note is dated 2026-10-01 and may not reflect the latest client sentiment."
+   },
+   {
+    "line": 44,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Support CSAT:** Only one CSAT response in the window, limiting reliability of the satisfaction trend."
+   },
+   {
+    "line": 45,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Future usage forecasts:** No predictive data provided; trends are based on past 12-month history only."
+   }
+  ],
+  "repaired": true,
+  "removed_lines": [
+   "- Current contract (ID K-0015) runs 2025-01-01 to 2027-12-31, auto-renews unless notice is given by 2027-10-02 (notice deadline = 335 days away). ARR = EUR 564 000. [calc:contract_status]",
+   "- Recent upsell (LIVE_DATA) was closed won in 2025; a cross-sell opportunity (STREAM) is open, expected close 2027-03-31. [opp:O-0008][opp:O-0007]"
+  ]
+ },
+ "total_seconds": 23.03,
+ "run_at": "2026-12-25T17:09:19"
+}

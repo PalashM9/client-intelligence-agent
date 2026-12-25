@@ -1,0 +1,129 @@
+{
+ "plan": {
+  "trigger": "renewal",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline",
+   "Contract and renewal position",
+   "Usage and value delivered",
+   "Support health",
+   "Relationship context",
+   "Risks",
+   "Recommended proposal and talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Contract end date, notice deadline and what happens if nothing is done; ARR and change at last renewal; open renewal opportunity and its amount; usage vs included volume as the basis for pricing/scope; open support problems that could block signature.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_opportunities",
+    "get_support_summary",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.01
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.012
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 2.53,
+   "tokens": {
+    "prompt": 4042,
+    "completion": 1495
+   }
+  },
+  {
+   "step": "repair",
+   "seconds": 32.39,
+   "tokens": {
+    "prompt": 4906,
+    "completion": 1521
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 1,
+   "repaired": true,
+   "final_violations": 0,
+   "lines_removed": 0
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "numbers_checked": 44,
+  "violations": [],
+  "first_pass_violations": [
+   {
+    "line": 51,
+    "type": "unsupported_date",
+    "detail": "2026-11-20",
+    "text": "1. Prepare renewal options (full vs reduced in-play) and send pricing by 2026-11-20 [note:N-003]"
+   }
+  ],
+  "repaired": true,
+  "removed_lines": []
+ },
+ "total_seconds": 34.95,
+ "run_at": "2026-12-25T17:04:16"
+}

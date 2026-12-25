@@ -1,0 +1,135 @@
+{
+ "plan": {
+  "trigger": "renewal",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline",
+   "Contract and renewal position",
+   "Usage and value delivered",
+   "Support health",
+   "Relationship context",
+   "Risks",
+   "Recommended proposal and talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Contract end date, notice deadline and what happens if nothing is done; ARR and change at last renewal; open renewal opportunity and its amount; usage vs included volume as the basis for pricing/scope; open support problems that could block signature.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_opportunities",
+    "get_support_summary",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.006
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.001
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.001
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.009
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 2.22,
+   "tokens": {
+    "prompt": 3112,
+    "completion": 1488
+   }
+  },
+  {
+   "step": "repair",
+   "seconds": 18.46,
+   "tokens": {
+    "prompt": 4037,
+    "completion": 1500
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 2,
+   "repaired": true,
+   "final_violations": 0,
+   "lines_removed": 0
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "numbers_checked": 41,
+  "violations": [],
+  "first_pass_violations": [
+   {
+    "line": 18,
+    "type": "unsupported_number",
+    "detail": "168.0",
+    "text": "- **Live Match Data Feed**: avg last 3 months 3 168.0 k API calls, utilisation 70.4 % of included 4 500 k, trend growing, no over-included months [calc:usage_trend]"
+   },
+   {
+    "line": 18,
+    "type": "unsupported_number",
+    "detail": "500",
+    "text": "- **Live Match Data Feed**: avg last 3 months 3 168.0 k API calls, utilisation 70.4 % of included 4 500 k, trend growing, no over-included months [calc:usage_trend]"
+   }
+  ],
+  "repaired": true,
+  "removed_lines": []
+ },
+ "total_seconds": 20.72,
+ "run_at": "2026-12-25T17:10:40"
+}

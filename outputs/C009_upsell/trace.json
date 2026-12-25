@@ -1,0 +1,168 @@
+{
+ "plan": {
+  "trigger": "upsell",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_whitespace",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline",
+   "Volume growth on held products",
+   "New product opportunities",
+   "Existing pipeline",
+   "Blockers and risks",
+   "Talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Held products running close to or over included volume (volume upsell), ranked white-space products with evidence (segment fit, peer adoption, related products held), past lost or open opportunities for those products, and support problems that would undermine a pitch.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_whitespace",
+    "get_opportunities",
+    "get_support_summary",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.014
+  },
+  {
+   "step": "tool:get_whitespace",
+   "args": {},
+   "seconds": 0.029
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.009
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.008
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.024
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 1.67,
+   "tokens": {
+    "prompt": 4068,
+    "completion": 1065
+   }
+  },
+  {
+   "step": "repair",
+   "seconds": 24.09,
+   "tokens": {
+    "prompt": 4617,
+    "completion": 1148
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 5,
+   "repaired": true,
+   "final_violations": 1,
+   "lines_removed": 1
+  }
+ ],
+ "verification": {
+  "ok": false,
+  "numbers_checked": 24,
+  "violations": [
+   {
+    "line": 19,
+    "type": "unsupported_number",
+    "detail": "60",
+    "text": "- Segment fit: true; peer adoption 60 % (3 of 5 peers) [product:STREAM]"
+   }
+  ],
+  "first_pass_violations": [
+   {
+    "line": 5,
+    "type": "unsupported_number",
+    "detail": "120",
+    "text": "- A high-fit cross-sell opportunity exists for Live Streaming (STREAM) with a qualified $120 000 EUR opportunity in qualification [opp:O-0007][product:STREAM][calc:whitespace]"
+   },
+   {
+    "line": 18,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **STREAM \u2013 Live Streaming**"
+   },
+   {
+    "line": 19,
+    "type": "unsupported_number",
+    "detail": "60",
+    "text": "- Segment fit: true; peer adoption 60 % (3 of 5 peers) [product:STREAM]"
+   },
+   {
+    "line": 21,
+    "type": "unsupported_number",
+    "detail": "120",
+    "text": "- Open qualification opportunity O-0007 for EUR 120 000, expected close 2027-03-31 [opp:O-0007]"
+   },
+   {
+    "line": 27,
+    "type": "unsupported_number",
+    "detail": "120",
+    "text": "- **Open cross-sell**: STREAM qualification EUR 120 000 (expected close 2027-03-31) [opp:O-0007]"
+   }
+  ],
+  "repaired": true,
+  "removed_lines": [
+   "- Segment fit: true; peer adoption 60 % (3 of 5 peers) [product:STREAM]"
+  ]
+ },
+ "total_seconds": 25.82,
+ "run_at": "2026-12-25T17:07:56"
+}

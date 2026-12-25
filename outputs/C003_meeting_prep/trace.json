@@ -1,0 +1,113 @@
+{
+ "plan": {
+  "trigger": "meeting_prep",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_opportunities",
+   "get_support_summary",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 90
+   }
+  },
+  "sections": [
+   "Headline",
+   "Account snapshot",
+   "Latest from meetings",
+   "Open opportunities and contract dates",
+   "Support and usage signals",
+   "Questions to ask and talking points",
+   "Next steps",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "A short account snapshot, what was said in the latest meetings, open opportunities and their next steps, recent support issues, contract dates that matter, and good questions to ask.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_opportunities",
+    "get_support_summary",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.002
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.009
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 90
+   },
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.001
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.012
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 1.85,
+   "tokens": {
+    "prompt": 3315,
+    "completion": 1180
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 0,
+   "repaired": false,
+   "final_violations": 0,
+   "lines_removed": 0
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "numbers_checked": 36,
+  "violations": [],
+  "first_pass_violations": [],
+  "repaired": false,
+  "removed_lines": []
+ },
+ "total_seconds": 1.87,
+ "run_at": "2026-12-25T17:05:18"
+}

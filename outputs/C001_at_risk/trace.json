@@ -1,0 +1,127 @@
+{
+ "plan": {
+  "trigger": "at_risk",
+  "tools": [
+   "get_client_profile",
+   "get_contract_status",
+   "get_usage_trend",
+   "get_support_summary",
+   "get_opportunities",
+   "get_meeting_notes",
+   "check_data_quality"
+  ],
+  "tool_args": {
+   "get_support_summary": {
+    "window_days": 180
+   }
+  },
+  "sections": [
+   "Headline and risk assessment",
+   "Usage signals",
+   "Support signals",
+   "Contract and commercial signals",
+   "Relationship context",
+   "Recommended actions",
+   "Data gaps and confidence"
+  ],
+  "emphasis": "Evidence for and against churn or downgrade: declining usage per product, support volume/severity/CSAT trend and open tickets, contract notice deadline, downgrade signals in CRM and meeting notes (e.g. competitor trials, reduced scope). Give a clear risk assessment with the reasons and what is still unknown.",
+  "focus": "",
+  "questions_to_resolve": [],
+  "planner": "config",
+  "usage": {}
+ },
+ "trace": [
+  {
+   "step": "plan",
+   "planner": "config",
+   "tools": [
+    "get_client_profile",
+    "get_contract_status",
+    "get_usage_trend",
+    "get_support_summary",
+    "get_opportunities",
+    "get_meeting_notes",
+    "check_data_quality"
+   ],
+   "tokens": {}
+  },
+  {
+   "step": "tool:get_client_profile",
+   "args": {},
+   "seconds": 0.001
+  },
+  {
+   "step": "tool:get_contract_status",
+   "args": {},
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:get_usage_trend",
+   "args": {},
+   "seconds": 0.008
+  },
+  {
+   "step": "tool:get_support_summary",
+   "args": {
+    "window_days": 180
+   },
+   "seconds": 0.005
+  },
+  {
+   "step": "tool:get_opportunities",
+   "args": {},
+   "seconds": 0.003
+  },
+  {
+   "step": "tool:get_meeting_notes",
+   "args": {},
+   "seconds": 0.004
+  },
+  {
+   "step": "tool:check_data_quality",
+   "args": {},
+   "seconds": 0.01
+  },
+  {
+   "step": "write",
+   "mode": "llm",
+   "seconds": 2.06,
+   "tokens": {
+    "prompt": 4047,
+    "completion": 1146
+   }
+  },
+  {
+   "step": "repair",
+   "seconds": 29.41,
+   "tokens": {
+    "prompt": 4552,
+    "completion": 1243
+   }
+  },
+  {
+   "step": "verify",
+   "first_pass_violations": 1,
+   "repaired": true,
+   "final_violations": 0,
+   "lines_removed": 0
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "numbers_checked": 40,
+  "violations": [],
+  "first_pass_violations": [
+   {
+    "line": 38,
+    "type": "uncited_line",
+    "detail": "no citation",
+    "text": "- **Missing qualitative signals** \u2013 no direct feedback on streaming satisfaction beyond stable usage; unclear if streaming could be a growth lever."
+   }
+  ],
+  "repaired": true,
+  "removed_lines": []
+ },
+ "total_seconds": 31.5,
+ "run_at": "2026-12-25T17:02:41"
+}

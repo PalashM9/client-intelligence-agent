@@ -1,0 +1,534 @@
+{
+ "resolve_client": {
+  "tool": "resolve_client",
+  "client_id": "C001",
+  "data": {
+   "status": "ok",
+   "client_id": "C001",
+   "client_name": "Halden Bet",
+   "confidence": 1.0,
+   "candidates": []
+  },
+  "cite_ids": [
+   "clients:C001"
+  ],
+  "warnings": []
+ },
+ "get_client_profile": {
+  "tool": "client_profile",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "client_id": "C001",
+   "client_name": "Halden Bet",
+   "segment": "Sportsbook",
+   "country": "GB",
+   "account_owner": "Maya Lindgren",
+   "customer_since": "2021-02-01",
+   "tier": "Strategic"
+  },
+  "cite_ids": [
+   "clients:C001",
+   "calc:client_profile"
+  ],
+  "warnings": []
+ },
+ "get_contract_status": {
+  "tool": "contract_status",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "in_force": {
+    "contract_id": "K-0002",
+    "client_id": "C001",
+    "contract_type": "renewal",
+    "start_date": "2025-02-01",
+    "end_date": "2027-01-31",
+    "term_months": 24,
+    "auto_renew": "Y",
+    "notice_period_days": 60,
+    "arr_eur": 752000,
+    "currency": "EUR",
+    "status": "active",
+    "signed_date": "2025-01-07",
+    "days_to_end": 91,
+    "notice_deadline": "2026-12-02",
+    "days_to_notice_deadline": 31,
+    "notice_deadline_passed": false,
+    "renewal_mechanics": "Auto-renews for 24 months unless notice is given by the notice deadline.",
+    "lines": [
+     {
+      "line_id": "L-00005",
+      "contract_id": "K-0002",
+      "product_id": "LIVE_DATA",
+      "annual_fee_eur": 192000.0,
+      "included_units_monthly": 8000.0,
+      "overage_rate_eur_per_unit": 6.0
+     },
+     {
+      "line_id": "L-00006",
+      "contract_id": "K-0002",
+      "product_id": "ODDS_PRE",
+      "annual_fee_eur": 144000.0,
+      "included_units_monthly": 1280.0,
+      "overage_rate_eur_per_unit": 40.0
+     },
+     {
+      "line_id": "L-00007",
+      "contract_id": "K-0002",
+      "product_id": "ODDS_LIVE",
+      "annual_fee_eur": 240000.0,
+      "included_units_monthly": 1920.0,
+      "overage_rate_eur_per_unit": 45.0
+     },
+     {
+      "line_id": "L-00008",
+      "contract_id": "K-0002",
+      "product_id": "STREAM",
+      "annual_fee_eur": 176000.0,
+      "included_units_monthly": 960.0,
+      "overage_rate_eur_per_unit": 55.0
+     }
+    ],
+    "line_fee_sum_eur": 752000
+   },
+   "pending_contracts": [],
+   "previous_contract": {
+    "contract_id": "K-0001",
+    "start_date": "2023-02-01",
+    "end_date": "2025-01-31",
+    "arr_eur": 692000,
+    "status": "expired"
+   },
+   "stale_active_contracts": [],
+   "arr_change_at_last_renewal_pct": 8.7
+  },
+  "cite_ids": [
+   "contract_line:L-00005",
+   "contract_line:L-00006",
+   "contract_line:L-00007",
+   "contract_line:L-00008",
+   "contracts:K-0001",
+   "contracts:K-0002",
+   "calc:contract_status"
+  ],
+  "warnings": []
+ },
+ "get_usage_trend": {
+  "tool": "usage_trend",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "last_complete_month": "2026-10",
+   "recent_window_months": 3,
+   "history_window_months": 12,
+   "products": [
+    {
+     "product_id": "LIVE_DATA",
+     "product_name": "Live Match Data Feed",
+     "usage_unit": "API calls (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 4755.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 7464.7,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 5264.3,
+     "change_vs_last_year_pct": -36.3,
+     "change_vs_previous_3m_pct": -9.7,
+     "included_units_monthly": 8000.0,
+     "utilisation_pct": 59.4,
+     "months_over_included_last_12": 1,
+     "months_over_included_list": [
+      "2025-12"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "declining",
+     "last_6_months": {
+      "2026-05": 6382.0,
+      "2026-06": 5112.0,
+      "2026-07": 4299.0,
+      "2026-08": 4962.0,
+      "2026-09": 4883.0,
+      "2026-10": 4422.0
+     },
+     "summary": "LIVE_DATA: average of last 3 months 4755.7 vs 7464.7 in the same 3 months last year (-36.3%) and 5264.3 in the previous 3 months (-9.7%); trend declining"
+    },
+    {
+     "product_id": "ODDS_LIVE",
+     "product_name": "In-play Odds Feed",
+     "usage_unit": "markets priced (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 1110.3,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 1849.7,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 1217.3,
+     "change_vs_last_year_pct": -40.0,
+     "change_vs_previous_3m_pct": -8.8,
+     "included_units_monthly": 1920.0,
+     "utilisation_pct": 57.8,
+     "months_over_included_last_12": 5,
+     "months_over_included_list": [
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "declining",
+     "last_6_months": {
+      "2026-05": 1551.0,
+      "2026-06": 1122.0,
+      "2026-07": 979.0,
+      "2026-08": 1170.0,
+      "2026-09": 1170.0,
+      "2026-10": 991.0
+     },
+     "summary": "ODDS_LIVE: average of last 3 months 1110.3 vs 1849.7 in the same 3 months last year (-40.0%) and 1217.3 in the previous 3 months (-8.8%); trend declining"
+    },
+    {
+     "product_id": "ODDS_PRE",
+     "product_name": "Pre-match Odds Feed",
+     "usage_unit": "markets priced (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 1092.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 1105.3,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 879.3,
+     "change_vs_last_year_pct": -1.2,
+     "change_vs_previous_3m_pct": 24.2,
+     "included_units_monthly": 1280.0,
+     "utilisation_pct": 85.3,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 1022.0,
+      "2026-06": 834.0,
+      "2026-07": 782.0,
+      "2026-08": 988.0,
+      "2026-09": 1139.0,
+      "2026-10": 1149.0
+     },
+     "summary": "ODDS_PRE: average of last 3 months 1092.0 vs 1105.3 in the same 3 months last year (-1.2%) and 879.3 in the previous 3 months (24.2%); trend stable"
+    },
+    {
+     "product_id": "STREAM",
+     "product_name": "Live Streaming",
+     "usage_unit": "streamed hours",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 533.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 590.7,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 433.3,
+     "change_vs_last_year_pct": -9.6,
+     "change_vs_previous_3m_pct": 23.2,
+     "included_units_monthly": 960.0,
+     "utilisation_pct": 55.6,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 510.0,
+      "2026-06": 421.0,
+      "2026-07": 369.0,
+      "2026-08": 497.0,
+      "2026-09": 563.0,
+      "2026-10": 541.0
+     },
+     "summary": "STREAM: average of last 3 months 533.7 vs 590.7 in the same 3 months last year (-9.6%) and 433.3 in the previous 3 months (23.2%); trend stable"
+    }
+   ],
+   "trend_threshold_pct": 10.0
+  },
+  "cite_ids": [
+   "usage:U-00037",
+   "usage:U-00038",
+   "usage:U-00039",
+   "usage:U-00040",
+   "usage:U-00041",
+   "usage:U-00042",
+   "usage:U-00043",
+   "usage:U-00044",
+   "usage:U-00045",
+   "usage:U-00046",
+   "usage:U-00047",
+   "usage:U-00048",
+   "usage:U-00049",
+   "usage:U-00050",
+   "usage:U-00051",
+   "usage:U-00052",
+   "usage:U-00053",
+   "usage:U-00054",
+   "usage:U-00055",
+   "usage:U-00056",
+   "usage:U-00057",
+   "usage:U-00058",
+   "usage:U-00059",
+   "usage:U-00060",
+   "usage:U-00061",
+   "usage:U-00062",
+   "usage:U-00063",
+   "usage:U-00064",
+   "usage:U-00065",
+   "usage:U-00066",
+   "usage:U-00067",
+   "usage:U-00068",
+   "usage:U-00069",
+   "usage:U-00070",
+   "usage:U-00071",
+   "usage:U-00072",
+   "usage:U-00073",
+   "usage:U-00074",
+   "usage:U-00075",
+   "usage:U-00076",
+   "usage:U-00077",
+   "usage:U-00078",
+   "usage:U-00079",
+   "usage:U-00080",
+   "usage:U-00081",
+   "usage:U-00082",
+   "usage:U-00083",
+   "usage:U-00084",
+   "usage:U-00085",
+   "usage:U-00086",
+   "usage:U-00087",
+   "usage:U-00088",
+   "usage:U-00089",
+   "usage:U-00090",
+   "usage:U-00091",
+   "usage:U-00092",
+   "usage:U-00093",
+   "usage:U-00094",
+   "usage:U-00095",
+   "usage:U-00096",
+   "calc:usage_trend"
+  ],
+  "warnings": []
+ },
+ "get_opportunities": {
+  "tool": "opportunities",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "opportunities": [
+    {
+     "opp_id": "O-0001",
+     "client_id": "C001",
+     "opp_type": "renewal",
+     "product_id": null,
+     "stage": "Negotiation",
+     "amount_eur": 541500,
+     "created_date": "2026-09-15",
+     "expected_close_date": "2027-01-15",
+     "owner": "Maya Lindgren",
+     "next_step": "Client asked for pricing on reduced in-play scope",
+     "is_open": true,
+     "days_to_expected_close": 75,
+     "overdue": false
+    }
+   ]
+  },
+  "cite_ids": [
+   "opp:O-0001",
+   "calc:opportunities"
+  ],
+  "warnings": []
+ },
+ "get_support_summary": {
+  "tool": "support_summary",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "window_days": 180,
+   "tickets_all_time": 14,
+   "tickets_in_window": 9,
+   "tickets_previous_window": 3,
+   "change_vs_previous_window_pct": 200.0,
+   "by_priority": {
+    "P1": 4,
+    "P2": 4,
+    "P3": 1
+   },
+   "by_category": {
+    "Billing": 1,
+    "Data accuracy": 2,
+    "Latency": 5,
+    "Outage": 1
+   },
+   "p1_in_window": 4,
+   "avg_csat_window": 1.5,
+   "csat_responses_window": 6,
+   "avg_csat_previous_window": 3.67,
+   "open_tickets": [
+    {
+     "ticket_id": "T-0279",
+     "priority": "P2",
+     "category": "Data accuracy",
+     "subject": "Missing corner and card events in live feed",
+     "opened_date": "2026-10-12",
+     "age_days": 20
+    },
+    {
+     "ticket_id": "T-0284",
+     "priority": "P1",
+     "category": "Latency",
+     "subject": "In-play latency spike during evening fixtures",
+     "opened_date": "2026-10-21",
+     "age_days": 11
+    }
+   ],
+   "notable_p1_p2_in_window": [
+    {
+     "ticket_id": "T-0237",
+     "priority": "P2",
+     "category": "Latency",
+     "subject": "In-play price updates lagging 8-10 seconds",
+     "opened_date": "2026-07-06",
+     "csat_score": 2.0
+    },
+    {
+     "ticket_id": "T-0242",
+     "priority": "P2",
+     "category": "Data accuracy",
+     "subject": "Delayed goal events on second-tier leagues",
+     "opened_date": "2026-07-19",
+     "csat_score": 2.0
+    },
+    {
+     "ticket_id": "T-0249",
+     "priority": "P1",
+     "category": "Latency",
+     "subject": "In-play odds feed stalled during peak fixtures",
+     "opened_date": "2026-08-09",
+     "csat_score": 1.0
+    },
+    {
+     "ticket_id": "T-0255",
+     "priority": "P1",
+     "category": "Outage",
+     "subject": "In-play feed unavailable for 35 minutes",
+     "opened_date": "2026-08-23",
+     "csat_score": 1.0
+    },
+    {
+     "ticket_id": "T-0269",
+     "priority": "P1",
+     "category": "Latency",
+     "subject": "Repeat: in-play latency above contractual threshold",
+     "opened_date": "2026-09-14",
+     "csat_score": 1.0
+    },
+    {
+     "ticket_id": "T-0273",
+     "priority": "P2",
+     "category": "Latency",
+     "subject": "Suspension delays on live markets",
+     "opened_date": "2026-09-30",
+     "csat_score": null
+    },
+    {
+     "ticket_id": "T-0279",
+     "priority": "P2",
+     "category": "Data accuracy",
+     "subject": "Missing corner and card events in live feed",
+     "opened_date": "2026-10-12",
+     "csat_score": null
+    },
+    {
+     "ticket_id": "T-0284",
+     "priority": "P1",
+     "category": "Latency",
+     "subject": "In-play latency spike during evening fixtures",
+     "opened_date": "2026-10-21",
+     "csat_score": null
+    }
+   ]
+  },
+  "cite_ids": [
+   "ticket:T-0237",
+   "ticket:T-0242",
+   "ticket:T-0249",
+   "ticket:T-0255",
+   "ticket:T-0269",
+   "ticket:T-0273",
+   "ticket:T-0279",
+   "ticket:T-0284",
+   "calc:support_summary"
+  ],
+  "warnings": []
+ },
+ "get_meeting_notes": {
+  "tool": "meeting_notes",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "notes": [
+    {
+     "note_id": "N-001",
+     "meeting_date": "2025-11-20",
+     "author": "Maya Lindgren",
+     "title": "Quarterly review",
+     "body": "# Quarterly review: Halden Bet plc\n\nDate: 2025-11-20\nAuthor: Maya Lindgren\n\nAttendees: Halden head of trading, Halden CTO, Maya Lindgren (account owner).\n\n- Good quarter overall. Trading team happy with in-play coverage and pre-match pricing.\n- They raised the price increase at the last renewal again but accepted it \"for now\".\n- Interest in more streaming for lower leagues next year, nothing concrete.\n\nActions: Maya to share roadmap for in-play latency improvements.",
+     "age_days": 346
+    },
+    {
+     "note_id": "N-002",
+     "meeting_date": "2026-06-12",
+     "author": "Maya Lindgren",
+     "title": "Service call",
+     "body": "# Service call: Halden\n\nDate: 2026-06-12\nAuthor: Maya Lindgren\n\nAttendees: Halden trading operations lead, Maya Lindgren, solutions engineer.\n\n- Complaints about in-play price delays during the busy June fixtures. They say traders suspended markets manually several times.\n- Asked for a written explanation and service credits.\n- Tone noticeably cooler than last quarter.\n\nActions: solutions engineer to send incident summary; Maya to check SLA credit terms.",
+     "age_days": 142
+    },
+    {
+     "note_id": "N-003",
+     "meeting_date": "2026-10-07",
+     "author": "Maya Lindgren",
+     "title": "Renewal pre-discussion",
+     "body": "# Renewal pre-discussion: Halden Bet\n\nDate: 2026-10-07\nAuthor: Maya Lindgren\n\nAttendees: Halden head of trading, Halden procurement, Maya Lindgren.\n\n- Head of trading mentioned they are trialling another in-play odds supplier \"for two leagues\" since the summer.\n- Procurement wants pricing for a reduced in-play scope at renewal. Budget pressure from their finance team.\n- Still positive about the live data feed and pre-match odds.\n\nActions: Maya to prepare renewal options before notice date.",
+     "age_days": 25
+    }
+   ]
+  },
+  "cite_ids": [
+   "note:N-001",
+   "note:N-002",
+   "note:N-003",
+   "calc:meeting_notes"
+  ],
+  "warnings": []
+ },
+ "check_data_quality": {
+  "tool": "data_quality",
+  "client_id": "C001",
+  "as_of": "2026-11-01",
+  "data": {
+   "issues": [],
+   "issue_count": 0,
+   "usage_months_on_record": 24,
+   "confidence": "high",
+   "confidence_rule": "low if 2+ high issues; medium if 1 high or 3+ medium; else high"
+  },
+  "cite_ids": [
+   "calc:data_quality"
+  ],
+  "warnings": []
+ }
+}

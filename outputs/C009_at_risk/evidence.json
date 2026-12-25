@@ -1,0 +1,513 @@
+{
+ "resolve_client": {
+  "tool": "resolve_client",
+  "client_id": "C009",
+  "data": {
+   "status": "ok",
+   "client_id": "C009",
+   "client_name": "Pellucid Odds",
+   "confidence": 1.0,
+   "candidates": []
+  },
+  "cite_ids": [
+   "clients:C009"
+  ],
+  "warnings": []
+ },
+ "get_client_profile": {
+  "tool": "client_profile",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "client_id": "C009",
+   "client_name": "Pellucid Odds",
+   "segment": "Sportsbook",
+   "country": "MT",
+   "account_owner": "Grace Okafor",
+   "customer_since": "2022-01-01",
+   "tier": "Strategic"
+  },
+  "cite_ids": [
+   "clients:C009",
+   "calc:client_profile"
+  ],
+  "warnings": []
+ },
+ "get_contract_status": {
+  "tool": "contract_status",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "in_force": {
+    "contract_id": "K-0015",
+    "client_id": "C009",
+    "contract_type": "renewal",
+    "start_date": "2025-01-01",
+    "end_date": "2027-12-31",
+    "term_months": 36,
+    "auto_renew": "Y",
+    "notice_period_days": 90,
+    "arr_eur": 564000,
+    "currency": "EUR",
+    "status": "active",
+    "signed_date": "2024-11-30",
+    "days_to_end": 425,
+    "notice_deadline": "2027-10-02",
+    "days_to_notice_deadline": 335,
+    "notice_deadline_passed": false,
+    "renewal_mechanics": "Auto-renews for 36 months unless notice is given by the notice deadline.",
+    "lines": [
+     {
+      "line_id": "L-00050",
+      "contract_id": "K-0015",
+      "product_id": "LIVE_DATA",
+      "annual_fee_eur": 144000.0,
+      "included_units_monthly": 6000.0,
+      "overage_rate_eur_per_unit": 6.0
+     },
+     {
+      "line_id": "L-00051",
+      "contract_id": "K-0015",
+      "product_id": "ODDS_PRE",
+      "annual_fee_eur": 108000.0,
+      "included_units_monthly": 960.0,
+      "overage_rate_eur_per_unit": 40.0
+     },
+     {
+      "line_id": "L-00052",
+      "contract_id": "K-0015",
+      "product_id": "ODDS_LIVE",
+      "annual_fee_eur": 180000.0,
+      "included_units_monthly": 1440.0,
+      "overage_rate_eur_per_unit": 45.0
+     },
+     {
+      "line_id": "L-00053",
+      "contract_id": "K-0015",
+      "product_id": "INTEGRITY",
+      "annual_fee_eur": 60000.0,
+      "included_units_monthly": 360.0,
+      "overage_rate_eur_per_unit": 30.0
+     },
+     {
+      "line_id": "L-00054",
+      "contract_id": "K-0015",
+      "product_id": "WIDGETS",
+      "annual_fee_eur": 72000.0,
+      "included_units_monthly": 48.0,
+      "overage_rate_eur_per_unit": 300.0
+     }
+    ],
+    "line_fee_sum_eur": 564000
+   },
+   "pending_contracts": [],
+   "previous_contract": {
+    "contract_id": "K-0014",
+    "start_date": "2023-01-01",
+    "end_date": "2024-12-31",
+    "arr_eur": 541000,
+    "status": "expired"
+   },
+   "stale_active_contracts": [],
+   "arr_change_at_last_renewal_pct": 4.3
+  },
+  "cite_ids": [
+   "contract_line:L-00050",
+   "contract_line:L-00051",
+   "contract_line:L-00052",
+   "contract_line:L-00053",
+   "contract_line:L-00054",
+   "contracts:K-0014",
+   "contracts:K-0015",
+   "calc:contract_status"
+  ],
+  "warnings": []
+ },
+ "get_usage_trend": {
+  "tool": "usage_trend",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "last_complete_month": "2026-10",
+   "recent_window_months": 3,
+   "history_window_months": 12,
+   "products": [
+    {
+     "product_id": "INTEGRITY",
+     "product_name": "Integrity Monitoring",
+     "usage_unit": "matches monitored",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 373.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 327.3,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 311.0,
+     "change_vs_last_year_pct": 14.0,
+     "change_vs_previous_3m_pct": 19.9,
+     "included_units_monthly": 360.0,
+     "utilisation_pct": 103.6,
+     "months_over_included_last_12": 6,
+     "months_over_included_list": [
+      "2025-11",
+      "2025-12",
+      "2026-02",
+      "2026-04",
+      "2026-08",
+      "2026-09"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "growing",
+     "last_6_months": {
+      "2026-05": 355.0,
+      "2026-06": 294.0,
+      "2026-07": 284.0,
+      "2026-08": 392.0,
+      "2026-09": 368.0,
+      "2026-10": 359.0
+     },
+     "summary": "INTEGRITY: average of last 3 months 373.0 vs 327.3 in the same 3 months last year (14.0%) and 311.0 in the previous 3 months (19.9%); trend growing"
+    },
+    {
+     "product_id": "LIVE_DATA",
+     "product_name": "Live Match Data Feed",
+     "usage_unit": "API calls (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 5628.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 5004.3,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 4444.7,
+     "change_vs_last_year_pct": 12.5,
+     "change_vs_previous_3m_pct": 26.6,
+     "included_units_monthly": 6000.0,
+     "utilisation_pct": 93.8,
+     "months_over_included_last_12": 1,
+     "months_over_included_list": [
+      "2026-04"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "growing",
+     "last_6_months": {
+      "2026-05": 5101.0,
+      "2026-06": 4167.0,
+      "2026-07": 4066.0,
+      "2026-08": 5063.0,
+      "2026-09": 5968.0,
+      "2026-10": 5855.0
+     },
+     "summary": "LIVE_DATA: average of last 3 months 5628.7 vs 5004.3 in the same 3 months last year (12.5%) and 4444.7 in the previous 3 months (26.6%); trend growing"
+    },
+    {
+     "product_id": "ODDS_LIVE",
+     "product_name": "In-play Odds Feed",
+     "usage_unit": "markets priced (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 1657.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 1353.0,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 1289.0,
+     "change_vs_last_year_pct": 22.5,
+     "change_vs_previous_3m_pct": 28.5,
+     "included_units_monthly": 1440.0,
+     "utilisation_pct": 115.1,
+     "months_over_included_last_12": 5,
+     "months_over_included_list": [
+      "2026-01",
+      "2026-02",
+      "2026-04",
+      "2026-09",
+      "2026-10"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "growing",
+     "last_6_months": {
+      "2026-05": 1346.0,
+      "2026-06": 1254.0,
+      "2026-07": 1267.0,
+      "2026-08": 1400.0,
+      "2026-09": 1803.0,
+      "2026-10": 1768.0
+     },
+     "summary": "ODDS_LIVE: average of last 3 months 1657.0 vs 1353.0 in the same 3 months last year (22.5%) and 1289.0 in the previous 3 months (28.5%); trend growing"
+    },
+    {
+     "product_id": "ODDS_PRE",
+     "product_name": "Pre-match Odds Feed",
+     "usage_unit": "markets priced (thousands)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 927.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 766.7,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 703.3,
+     "change_vs_last_year_pct": 20.9,
+     "change_vs_previous_3m_pct": 31.8,
+     "included_units_monthly": 960.0,
+     "utilisation_pct": 96.6,
+     "months_over_included_last_12": 3,
+     "months_over_included_list": [
+      "2026-04",
+      "2026-09",
+      "2026-10"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "growing",
+     "last_6_months": {
+      "2026-05": 746.0,
+      "2026-06": 709.0,
+      "2026-07": 655.0,
+      "2026-08": 751.0,
+      "2026-09": 1044.0,
+      "2026-10": 986.0
+     },
+     "summary": "ODDS_PRE: average of last 3 months 927.0 vs 766.7 in the same 3 months last year (20.9%) and 703.3 in the previous 3 months (31.8%); trend growing"
+    },
+    {
+     "product_id": "WIDGETS",
+     "product_name": "Match Visualisation Widgets",
+     "usage_unit": "widget impressions (millions)",
+     "held": true,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 52.7,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 46.9,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 42.9,
+     "change_vs_last_year_pct": 12.4,
+     "change_vs_previous_3m_pct": 22.8,
+     "included_units_monthly": 48.0,
+     "utilisation_pct": 109.8,
+     "months_over_included_last_12": 8,
+     "months_over_included_list": [
+      "2025-12",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-08",
+      "2026-09",
+      "2026-10"
+     ],
+     "months_without_included_volume_last_12": [],
+     "trend": "growing",
+     "last_6_months": {
+      "2026-05": 52.1,
+      "2026-06": 39.8,
+      "2026-07": 36.9,
+      "2026-08": 51.1,
+      "2026-09": 53.7,
+      "2026-10": 53.2
+     },
+     "summary": "WIDGETS: average of last 3 months 52.7 vs 46.9 in the same 3 months last year (12.4%) and 42.9 in the previous 3 months (22.8%); trend growing"
+    }
+   ],
+   "trend_threshold_pct": 10.0
+  },
+  "cite_ids": [
+   "usage:U-00644",
+   "usage:U-00645",
+   "usage:U-00646",
+   "usage:U-00647",
+   "usage:U-00648",
+   "usage:U-00649",
+   "usage:U-00650",
+   "usage:U-00651",
+   "usage:U-00652",
+   "usage:U-00653",
+   "usage:U-00654",
+   "usage:U-00655",
+   "usage:U-00656",
+   "usage:U-00657",
+   "usage:U-00658",
+   "usage:U-00659",
+   "usage:U-00660",
+   "usage:U-00661",
+   "usage:U-00662",
+   "usage:U-00663",
+   "usage:U-00664",
+   "usage:U-00665",
+   "usage:U-00666",
+   "usage:U-00667",
+   "usage:U-00668",
+   "usage:U-00669",
+   "usage:U-00670",
+   "usage:U-00671",
+   "usage:U-00672",
+   "usage:U-00673",
+   "usage:U-00674",
+   "usage:U-00675",
+   "usage:U-00676",
+   "usage:U-00677",
+   "usage:U-00678",
+   "usage:U-00679",
+   "usage:U-00680",
+   "usage:U-00681",
+   "usage:U-00682",
+   "usage:U-00683",
+   "usage:U-00684",
+   "usage:U-00685",
+   "usage:U-00686",
+   "usage:U-00687",
+   "usage:U-00688",
+   "usage:U-00689",
+   "usage:U-00690",
+   "usage:U-00691",
+   "usage:U-00692",
+   "usage:U-00693",
+   "usage:U-00694",
+   "usage:U-00695",
+   "usage:U-00696",
+   "usage:U-00697",
+   "usage:U-00698",
+   "usage:U-00699",
+   "usage:U-00700",
+   "usage:U-00701",
+   "usage:U-00702",
+   "usage:U-00703",
+   "usage:U-00704",
+   "usage:U-00705",
+   "usage:U-00706",
+   "usage:U-00707",
+   "usage:U-00708",
+   "usage:U-00709",
+   "usage:U-00710",
+   "usage:U-00711",
+   "usage:U-00712",
+   "usage:U-00713",
+   "usage:U-00714",
+   "usage:U-00715",
+   "usage:U-00716",
+   "usage:U-00717",
+   "usage:U-00718",
+   "calc:usage_trend"
+  ],
+  "warnings": []
+ },
+ "get_support_summary": {
+  "tool": "support_summary",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "window_days": 180,
+   "tickets_all_time": 13,
+   "tickets_in_window": 2,
+   "tickets_previous_window": 4,
+   "change_vs_previous_window_pct": -50.0,
+   "by_priority": {
+    "P4": 2
+   },
+   "by_category": {
+    "Access": 1,
+    "Billing": 1
+   },
+   "p1_in_window": 0,
+   "avg_csat_window": 4.0,
+   "csat_responses_window": 1,
+   "avg_csat_previous_window": 4.5,
+   "open_tickets": [],
+   "notable_p1_p2_in_window": []
+  },
+  "cite_ids": [
+   "calc:support_summary"
+  ],
+  "warnings": []
+ },
+ "get_opportunities": {
+  "tool": "opportunities",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "opportunities": [
+    {
+     "opp_id": "O-0008",
+     "client_id": "C009",
+     "opp_type": "upsell",
+     "product_id": "LIVE_DATA",
+     "stage": "Closed Won",
+     "amount_eur": 40000,
+     "created_date": "2025-10-01",
+     "expected_close_date": "2025-12-15",
+     "owner": "Grace Okafor",
+     "next_step": "Volume uplift signed",
+     "is_open": false,
+     "days_to_expected_close": -321,
+     "overdue": false
+    },
+    {
+     "opp_id": "O-0007",
+     "client_id": "C009",
+     "opp_type": "cross_sell",
+     "product_id": "STREAM",
+     "stage": "Qualification",
+     "amount_eur": 120000,
+     "created_date": "2026-10-02",
+     "expected_close_date": "2027-03-31",
+     "owner": "Grace Okafor",
+     "next_step": "Scope leagues and territories",
+     "is_open": true,
+     "days_to_expected_close": 150,
+     "overdue": false
+    }
+   ]
+  },
+  "cite_ids": [
+   "opp:O-0007",
+   "opp:O-0008",
+   "calc:opportunities"
+  ],
+  "warnings": []
+ },
+ "get_meeting_notes": {
+  "tool": "meeting_notes",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "notes": [
+    {
+     "note_id": "N-011",
+     "meeting_date": "2026-10-01",
+     "author": "Grace Okafor",
+     "title": "Expansion discussion",
+     "body": "# Expansion discussion: Pellucid Odds\n\nDate: 2026-10-01\nAuthor: Grace Okafor\n\nAttendees: Pellucid CEO, Grace Okafor.\n\n- Growth across all markets; they want to add live streaming for in-play customers next year.\n\nActions: Grace to scope streaming territories.",
+     "age_days": 31
+    }
+   ]
+  },
+  "cite_ids": [
+   "note:N-011",
+   "calc:meeting_notes"
+  ],
+  "warnings": []
+ },
+ "check_data_quality": {
+  "tool": "data_quality",
+  "client_id": "C009",
+  "as_of": "2026-11-01",
+  "data": {
+   "issues": [],
+   "issue_count": 0,
+   "usage_months_on_record": 24,
+   "confidence": "high",
+   "confidence_rule": "low if 2+ high issues; medium if 1 high or 3+ medium; else high"
+  },
+  "cite_ids": [
+   "calc:data_quality"
+  ],
+  "warnings": []
+ }
+}

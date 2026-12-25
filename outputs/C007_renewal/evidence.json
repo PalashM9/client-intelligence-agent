@@ -1,0 +1,428 @@
+{
+ "resolve_client": {
+  "tool": "resolve_client",
+  "client_id": "C007",
+  "data": {
+   "status": "ok",
+   "client_id": "C007",
+   "client_name": "Varrow Racing Authority",
+   "confidence": 1.0,
+   "candidates": []
+  },
+  "cite_ids": [
+   "clients:C007"
+  ],
+  "warnings": []
+ },
+ "get_client_profile": {
+  "tool": "client_profile",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "client_id": "C007",
+   "client_name": "Varrow Racing Authority",
+   "segment": "League/Federation",
+   "country": "FR",
+   "account_owner": "Tomas Ferreira",
+   "customer_since": "2021-10-01",
+   "tier": "Core"
+  },
+  "cite_ids": [
+   "clients:C007",
+   "calc:client_profile"
+  ],
+  "warnings": []
+ },
+ "get_contract_status": {
+  "tool": "contract_status",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "in_force": null,
+   "pending_contracts": [
+    {
+     "contract_id": "K-0045",
+     "client_id": "C007",
+     "contract_type": "renewal",
+     "start_date": "2026-10-01",
+     "end_date": "2028-09-30",
+     "term_months": 24,
+     "auto_renew": "N",
+     "notice_period_days": 90,
+     "arr_eur": 200000,
+     "currency": "EUR",
+     "status": "pending_signature",
+     "signed_date": null
+    }
+   ],
+   "previous_contract": {
+    "contract_id": "K-0011",
+    "start_date": "2024-10-01",
+    "end_date": "2026-09-30",
+    "arr_eur": 189000,
+    "status": "expired"
+   },
+   "stale_active_contracts": [],
+   "last_expired_contract_lines": [
+    {
+     "line_id": "L-00034",
+     "contract_id": "K-0011",
+     "product_id": "LIVE_DATA",
+     "annual_fee_eur": 108000.0,
+     "included_units_monthly": 4500.0,
+     "overage_rate_eur_per_unit": 6.0
+    },
+    {
+     "line_id": "L-00035",
+     "contract_id": "K-0011",
+     "product_id": "INTEGRITY",
+     "annual_fee_eur": 45000.0,
+     "included_units_monthly": 270.0,
+     "overage_rate_eur_per_unit": 30.0
+    },
+    {
+     "line_id": "L-00036",
+     "contract_id": "K-0011",
+     "product_id": "STATS_ARCHIVE",
+     "annual_fee_eur": 36000.0,
+     "included_units_monthly": 180.0,
+     "overage_rate_eur_per_unit": 50.0
+    }
+   ]
+  },
+  "cite_ids": [
+   "contract_line:L-00034",
+   "contract_line:L-00035",
+   "contract_line:L-00036",
+   "contracts:K-0011",
+   "contracts:K-0045",
+   "calc:contract_status"
+  ],
+  "warnings": [
+   "Pending (unsigned) contract exists; it is not in force.",
+   "No signed contract in force on the as-of date."
+  ]
+ },
+ "get_usage_trend": {
+  "tool": "usage_trend",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "last_complete_month": "2026-10",
+   "recent_window_months": 3,
+   "history_window_months": 12,
+   "products": [
+    {
+     "product_id": "INTEGRITY",
+     "product_name": "Integrity Monitoring",
+     "usage_unit": "matches monitored",
+     "held": false,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 213.3,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 227.0,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 181.3,
+     "change_vs_last_year_pct": -6.0,
+     "change_vs_previous_3m_pct": 17.7,
+     "included_units_monthly": 270.0,
+     "utilisation_pct": 79.0,
+     "months_over_included_last_12": 1,
+     "months_over_included_list": [
+      "2025-12"
+     ],
+     "months_without_included_volume_last_12": [
+      "2026-10"
+     ],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 219.0,
+      "2026-06": 170.0,
+      "2026-07": 155.0,
+      "2026-08": 199.0,
+      "2026-09": 223.0,
+      "2026-10": 218.0
+     },
+     "summary": "INTEGRITY: average of last 3 months 213.3 vs 227.0 in the same 3 months last year (-6.0%) and 181.3 in the previous 3 months (17.7%); trend stable"
+    },
+    {
+     "product_id": "LIVE_DATA",
+     "product_name": "Live Match Data Feed",
+     "usage_unit": "API calls (thousands)",
+     "held": false,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 3168.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 2710.3,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 2538.0,
+     "change_vs_last_year_pct": 16.9,
+     "change_vs_previous_3m_pct": 24.8,
+     "included_units_monthly": 4500.0,
+     "utilisation_pct": 70.4,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [
+      "2026-10"
+     ],
+     "trend": "growing",
+     "last_6_months": {
+      "2026-05": 3019.0,
+      "2026-06": 2276.0,
+      "2026-07": 2319.0,
+      "2026-08": 3038.0,
+      "2026-09": 3500.0,
+      "2026-10": 2966.0
+     },
+     "summary": "LIVE_DATA: average of last 3 months 3168.0 vs 2710.3 in the same 3 months last year (16.9%) and 2538.0 in the previous 3 months (24.8%); trend growing"
+    },
+    {
+     "product_id": "STATS_ARCHIVE",
+     "product_name": "Historical Stats Archive",
+     "usage_unit": "queries (thousands)",
+     "held": false,
+     "first_month": "2024-11",
+     "months_of_data": 24,
+     "missing_months": [],
+     "avg_last_3m": 133.0,
+     "months_in_last_3m": 3,
+     "avg_same_3m_last_year": 128.7,
+     "months_in_same_3m_last_year": 3,
+     "avg_previous_3m": 110.7,
+     "change_vs_last_year_pct": 3.3,
+     "change_vs_previous_3m_pct": 20.1,
+     "included_units_monthly": 180.0,
+     "utilisation_pct": 73.9,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [
+      "2026-10"
+     ],
+     "trend": "stable",
+     "last_6_months": {
+      "2026-05": 124.0,
+      "2026-06": 102.0,
+      "2026-07": 106.0,
+      "2026-08": 129.0,
+      "2026-09": 136.0,
+      "2026-10": 134.0
+     },
+     "summary": "STATS_ARCHIVE: average of last 3 months 133.0 vs 128.7 in the same 3 months last year (3.3%) and 110.7 in the previous 3 months (20.1%); trend stable"
+    }
+   ],
+   "trend_threshold_pct": 10.0
+  },
+  "cite_ids": [
+   "usage:U-00458",
+   "usage:U-00459",
+   "usage:U-00460",
+   "usage:U-00461",
+   "usage:U-00462",
+   "usage:U-00463",
+   "usage:U-00464",
+   "usage:U-00465",
+   "usage:U-00466",
+   "usage:U-00467",
+   "usage:U-00468",
+   "usage:U-00469",
+   "usage:U-00470",
+   "usage:U-00471",
+   "usage:U-00472",
+   "usage:U-00473",
+   "usage:U-00474",
+   "usage:U-00475",
+   "usage:U-00476",
+   "usage:U-00477",
+   "usage:U-00478",
+   "usage:U-00479",
+   "usage:U-00480",
+   "usage:U-00481",
+   "usage:U-00482",
+   "usage:U-00483",
+   "usage:U-00484",
+   "usage:U-00485",
+   "usage:U-00486",
+   "usage:U-00487",
+   "usage:U-00488",
+   "usage:U-00489",
+   "usage:U-00490",
+   "usage:U-00491",
+   "usage:U-00492",
+   "usage:U-00493",
+   "usage:U-00494",
+   "usage:U-00495",
+   "usage:U-00496",
+   "usage:U-00497",
+   "usage:U-00498",
+   "usage:U-00499",
+   "usage:U-00500",
+   "usage:U-00501",
+   "usage:U-00502",
+   "calc:usage_trend"
+  ],
+  "warnings": [
+   "INTEGRITY: usage exists but product not on the contract in force.",
+   "LIVE_DATA: usage exists but product not on the contract in force.",
+   "STATS_ARCHIVE: usage exists but product not on the contract in force."
+  ]
+ },
+ "get_opportunities": {
+  "tool": "opportunities",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "opportunities": [
+    {
+     "opp_id": "O-0005",
+     "client_id": "C007",
+     "opp_type": "renewal",
+     "product_id": null,
+     "stage": "Negotiation",
+     "amount_eur": 200000,
+     "created_date": "2026-06-20",
+     "expected_close_date": "2026-09-30",
+     "owner": "Tomas Ferreira",
+     "next_step": "Legal review of data-rights clause",
+     "is_open": true,
+     "days_to_expected_close": -32,
+     "overdue": true
+    }
+   ]
+  },
+  "cite_ids": [
+   "opp:O-0005",
+   "calc:opportunities"
+  ],
+  "warnings": [
+   "O-0005 is open but expected close date has passed."
+  ]
+ },
+ "get_support_summary": {
+  "tool": "support_summary",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "window_days": 180,
+   "tickets_all_time": 10,
+   "tickets_in_window": 1,
+   "tickets_previous_window": 3,
+   "change_vs_previous_window_pct": -66.7,
+   "by_priority": {
+    "P3": 1
+   },
+   "by_category": {
+    "Access": 1
+   },
+   "p1_in_window": 0,
+   "avg_csat_window": 4.0,
+   "csat_responses_window": 1,
+   "avg_csat_previous_window": 4.5,
+   "open_tickets": [],
+   "notable_p1_p2_in_window": []
+  },
+  "cite_ids": [
+   "calc:support_summary"
+  ],
+  "warnings": []
+ },
+ "get_meeting_notes": {
+  "tool": "meeting_notes",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "notes": [
+    {
+     "note_id": "N-009",
+     "meeting_date": "2026-09-10",
+     "author": "Tomas Ferreira",
+     "title": "Renewal negotiation",
+     "body": "# Renewal negotiation: Varrow Racing\n\nDate: 2026-09-10\nAuthor: Tomas Ferreira\n\nAttendees: Varrow legal counsel, Varrow head of data, Tomas Ferreira.\n\n- Renewal terms agreed commercially; their legal team is reviewing the data-rights clause.\n- They want service to continue without interruption after 30 September while legal review completes.\n\nActions: Tomas to confirm interim arrangement internally.",
+     "age_days": 52
+    }
+   ]
+  },
+  "cite_ids": [
+   "note:N-009",
+   "calc:meeting_notes"
+  ],
+  "warnings": []
+ },
+ "check_data_quality": {
+  "tool": "data_quality",
+  "client_id": "C007",
+  "as_of": "2026-11-01",
+  "data": {
+   "issues": [
+    {
+     "type": "pending_contract",
+     "severity": "medium",
+     "detail": "Drafted, not signed, not in force",
+     "table": "contracts",
+     "key": "K-0045"
+    },
+    {
+     "type": "blank_included_units",
+     "severity": "low",
+     "detail": "3 usage rows have no included volume (no signed contract covered the month)",
+     "table": "usage_monthly",
+     "key": null
+    },
+    {
+     "type": "get_contract_status_warning",
+     "severity": "low",
+     "detail": "Pending (unsigned) contract exists; it is not in force.",
+     "table": null,
+     "key": null
+    },
+    {
+     "type": "get_contract_status_warning",
+     "severity": "high",
+     "detail": "No signed contract in force on the as-of date.",
+     "table": null,
+     "key": null
+    },
+    {
+     "type": "get_usage_trend_warning",
+     "severity": "low",
+     "detail": "INTEGRITY: usage exists but product not on the contract in force.",
+     "table": null,
+     "key": null
+    },
+    {
+     "type": "get_usage_trend_warning",
+     "severity": "low",
+     "detail": "LIVE_DATA: usage exists but product not on the contract in force.",
+     "table": null,
+     "key": null
+    },
+    {
+     "type": "get_usage_trend_warning",
+     "severity": "low",
+     "detail": "STATS_ARCHIVE: usage exists but product not on the contract in force.",
+     "table": null,
+     "key": null
+    },
+    {
+     "type": "get_opportunities_warning",
+     "severity": "low",
+     "detail": "O-0005 is open but expected close date has passed.",
+     "table": null,
+     "key": null
+    }
+   ],
+   "issue_count": 8,
+   "usage_months_on_record": 24,
+   "confidence": "medium",
+   "confidence_rule": "low if 2+ high issues; medium if 1 high or 3+ medium; else high"
+  },
+  "cite_ids": [
+   "issue:4",
+   "calc:data_quality"
+  ],
+  "warnings": []
+ }
+}

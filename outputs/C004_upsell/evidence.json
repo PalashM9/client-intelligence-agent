@@ -1,0 +1,353 @@
+{
+ "resolve_client": {
+  "tool": "resolve_client",
+  "client_id": "C004",
+  "data": {
+   "status": "ok",
+   "client_id": "C004",
+   "client_name": "Quillon Esports",
+   "confidence": 1.0,
+   "candidates": []
+  },
+  "cite_ids": [
+   "clients:C004"
+  ],
+  "warnings": []
+ },
+ "get_client_profile": {
+  "tool": "client_profile",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "client_id": "C004",
+   "client_name": "Quillon Esports",
+   "segment": "Fantasy & Gaming",
+   "country": "ES",
+   "account_owner": "Elif Aydin",
+   "customer_since": "2026-09-01",
+   "tier": "Growth"
+  },
+  "cite_ids": [
+   "clients:C004",
+   "calc:client_profile"
+  ],
+  "warnings": []
+ },
+ "get_contract_status": {
+  "tool": "contract_status",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "in_force": {
+    "contract_id": "K-0006",
+    "client_id": "C004",
+    "contract_type": "new",
+    "start_date": "2026-09-01",
+    "end_date": "2027-08-31",
+    "term_months": 12,
+    "auto_renew": "Y",
+    "notice_period_days": 30,
+    "arr_eur": 48000,
+    "currency": "EUR",
+    "status": "active",
+    "signed_date": "2026-08-09",
+    "days_to_end": 303,
+    "notice_deadline": "2027-08-01",
+    "days_to_notice_deadline": 273,
+    "notice_deadline_passed": false,
+    "renewal_mechanics": "Auto-renews for 12 months unless notice is given by the notice deadline.",
+    "lines": [
+     {
+      "line_id": "L-00019",
+      "contract_id": "K-0006",
+      "product_id": "LIVE_DATA",
+      "annual_fee_eur": 48000.0,
+      "included_units_monthly": 2000.0,
+      "overage_rate_eur_per_unit": 6.0
+     }
+    ],
+    "line_fee_sum_eur": 48000
+   },
+   "pending_contracts": [],
+   "previous_contract": null,
+   "stale_active_contracts": []
+  },
+  "cite_ids": [
+   "contract_line:L-00019",
+   "contracts:K-0006",
+   "calc:contract_status"
+  ],
+  "warnings": []
+ },
+ "get_usage_trend": {
+  "tool": "usage_trend",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "last_complete_month": "2026-10",
+   "recent_window_months": 3,
+   "history_window_months": 12,
+   "products": [
+    {
+     "product_id": "LIVE_DATA",
+     "product_name": "Live Match Data Feed",
+     "usage_unit": "API calls (thousands)",
+     "held": true,
+     "first_month": "2026-09",
+     "months_of_data": 2,
+     "missing_months": [],
+     "avg_last_3m": 661.5,
+     "months_in_last_3m": 2,
+     "avg_same_3m_last_year": null,
+     "months_in_same_3m_last_year": 0,
+     "avg_previous_3m": null,
+     "change_vs_last_year_pct": null,
+     "change_vs_previous_3m_pct": null,
+     "included_units_monthly": 2000.0,
+     "utilisation_pct": 33.1,
+     "months_over_included_last_12": 0,
+     "months_over_included_list": [],
+     "months_without_included_volume_last_12": [],
+     "trend": "insufficient_data",
+     "last_6_months": {
+      "2026-05": null,
+      "2026-06": null,
+      "2026-07": null,
+      "2026-08": null,
+      "2026-09": 523.0,
+      "2026-10": 800.0
+     },
+     "summary": "LIVE_DATA: average of last 3 months 661.5; year-on-year comparison not possible; trend insufficient_data"
+    }
+   ],
+   "trend_threshold_pct": 10.0
+  },
+  "cite_ids": [
+   "usage:U-00265",
+   "usage:U-00266",
+   "calc:usage_trend"
+  ],
+  "warnings": [
+   "LIVE_DATA: short history (2 months)."
+  ]
+ },
+ "get_whitespace": {
+  "tool": "whitespace",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "held_products": [
+    "LIVE_DATA"
+   ],
+   "candidates": [
+    {
+     "product_id": "WIDGETS",
+     "product_name": "Match Visualisation Widgets",
+     "description": "Embeddable live match trackers, line-ups and stat widgets for second-screen and web.",
+     "segment_fit": true,
+     "peers_in_segment_holding": 2,
+     "peers_in_segment_total": 2,
+     "peer_share": 1.0,
+     "related_products_held": [
+      "LIVE_DATA"
+     ],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 5.0
+    },
+    {
+     "product_id": "STATS_ARCHIVE",
+     "product_name": "Historical Stats Archive",
+     "description": "Historical results, player and team statistics with query API.",
+     "segment_fit": true,
+     "peers_in_segment_holding": 2,
+     "peers_in_segment_total": 2,
+     "peer_share": 1.0,
+     "related_products_held": [],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 4.0
+    },
+    {
+     "product_id": "ODDS_LIVE",
+     "product_name": "In-play Odds Feed",
+     "description": "Live prices updated during play. Requires the Live Match Data Feed.",
+     "segment_fit": false,
+     "peers_in_segment_holding": 0,
+     "peers_in_segment_total": 2,
+     "peer_share": 0.0,
+     "related_products_held": [
+      "LIVE_DATA"
+     ],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 1.0
+    },
+    {
+     "product_id": "ODDS_PRE",
+     "product_name": "Pre-match Odds Feed",
+     "description": "Pre-match prices and market suggestions across supported sports.",
+     "segment_fit": false,
+     "peers_in_segment_holding": 0,
+     "peers_in_segment_total": 2,
+     "peer_share": 0.0,
+     "related_products_held": [],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 0.0
+    },
+    {
+     "product_id": "STREAM",
+     "product_name": "Live Streaming",
+     "description": "Licensed live video streams for web, app and broadcast.",
+     "segment_fit": false,
+     "peers_in_segment_holding": 0,
+     "peers_in_segment_total": 2,
+     "peer_share": 0.0,
+     "related_products_held": [],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 0.0
+    },
+    {
+     "product_id": "FAN_INSIGHTS",
+     "product_name": "Fan Engagement Analytics",
+     "description": "Dashboards on audience and fan behaviour across digital channels.",
+     "segment_fit": false,
+     "peers_in_segment_holding": 0,
+     "peers_in_segment_total": 2,
+     "peer_share": 0.0,
+     "related_products_held": [],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 0.0
+    },
+    {
+     "product_id": "INTEGRITY",
+     "product_name": "Integrity Monitoring",
+     "description": "Monitoring of betting markets for suspicious patterns, with alerts and reports.",
+     "segment_fit": false,
+     "peers_in_segment_holding": 0,
+     "peers_in_segment_total": 2,
+     "peer_share": 0.0,
+     "related_products_held": [],
+     "opportunities": [],
+     "tickets_about_product": [],
+     "fit_score": 0.0
+    }
+   ],
+   "score_formula": "2*segment_fit + 2*peer_share + related_products_held + 1 if open opp - 2 if lost opp"
+  },
+  "cite_ids": [
+   "product:FAN_INSIGHTS",
+   "product:INTEGRITY",
+   "product:ODDS_LIVE",
+   "product:ODDS_PRE",
+   "product:STATS_ARCHIVE",
+   "product:STREAM",
+   "product:WIDGETS",
+   "calc:whitespace"
+  ],
+  "warnings": []
+ },
+ "get_opportunities": {
+  "tool": "opportunities",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "opportunities": [
+    {
+     "opp_id": "O-0004",
+     "client_id": "C004",
+     "opp_type": "new_business",
+     "product_id": "LIVE_DATA",
+     "stage": "Closed Won",
+     "amount_eur": 48000,
+     "created_date": "2026-06-02",
+     "expected_close_date": "2026-08-20",
+     "owner": "Elif Aydin",
+     "next_step": "Signed",
+     "is_open": false,
+     "days_to_expected_close": -73,
+     "overdue": false
+    }
+   ]
+  },
+  "cite_ids": [
+   "opp:O-0004",
+   "calc:opportunities"
+  ],
+  "warnings": []
+ },
+ "get_support_summary": {
+  "tool": "support_summary",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "window_days": 180,
+   "tickets_all_time": 0,
+   "tickets_in_window": 0,
+   "tickets_previous_window": 0,
+   "change_vs_previous_window_pct": null,
+   "by_priority": {},
+   "by_category": {},
+   "p1_in_window": 0,
+   "avg_csat_window": null,
+   "csat_responses_window": 0,
+   "avg_csat_previous_window": null,
+   "open_tickets": [],
+   "notable_p1_p2_in_window": []
+  },
+  "cite_ids": [
+   "calc:support_summary"
+  ],
+  "warnings": [
+   "No support tickets on record."
+  ]
+ },
+ "get_meeting_notes": {
+  "tool": "meeting_notes",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "notes": []
+  },
+  "cite_ids": [
+   "calc:meeting_notes"
+  ],
+  "warnings": [
+   "No meeting notes on file for this client."
+  ]
+ },
+ "check_data_quality": {
+  "tool": "data_quality",
+  "client_id": "C004",
+  "as_of": "2026-11-01",
+  "data": {
+   "issues": [
+    {
+     "type": "get_usage_trend_warning",
+     "severity": "medium",
+     "detail": "LIVE_DATA: short history (2 months).",
+     "table": null,
+     "key": null
+    },
+    {
+     "type": "get_meeting_notes_warning",
+     "severity": "low",
+     "detail": "No meeting notes on file for this client.",
+     "table": null,
+     "key": null
+    }
+   ],
+   "issue_count": 2,
+   "usage_months_on_record": 2,
+   "confidence": "high",
+   "confidence_rule": "low if 2+ high issues; medium if 1 high or 3+ medium; else high"
+  },
+  "cite_ids": [
+   "calc:data_quality"
+  ],
+  "warnings": []
+ }
+}
