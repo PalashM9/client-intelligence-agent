@@ -36,6 +36,7 @@ details{margin:.5rem 0;border:1px solid var(--line);border-radius:8px;padding:.4
   <div class="mut" id="trigDesc" style="margin-top:.3rem"></div>
   <label for="ctx">Rep context (optional)</label><textarea id="ctx" rows="3" placeholder="What did the rep say?"></textarea>
   <label class="chk"><input type="checkbox" id="offline"> Offline template writer (no LLM)</label>
+  <label class="chk"><input type="checkbox" id="judge"> Score quality with LLM judge (extra call)</label>
   <div class="row"><button id="go">Generate briefing</button><button class="sec" id="explore">Explore data (no LLM)</button></div>
   <label>Sample requests</label><div id="samples"></div>
   <hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">
@@ -51,17 +52,18 @@ details{margin:.5rem 0;border:1px solid var(--line);border-radius:8px;padding:.4
   <section class="pane" id="p-evidence"></section>
   <section class="pane" id="p-trace"></section>
   <section class="pane" id="p-issues"></section>
+  <section class="pane" id="p-portfolio"></section>
   <section class="pane" id="p-history"></section>
 </main></div>
 <div id="pop" class="card"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TABS=[['briefing','Briefing'],['verify','Verification'],['evidence','Evidence'],['trace','Plan & trace'],['issues','Data issues'],['history','History & eval']];
+const TABS=[['briefing','Briefing'],['verify','Verification'],['evidence','Evidence'],['trace','Plan & trace'],['issues','Data issues'],['portfolio','Portfolio'],['history','History & eval']];
 let META=null, CUR=null;
 
 TABS.forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(k==='briefing'?' on':'');b.textContent=l;b.dataset.k=k;b.onclick=()=>show(k);$('tabs').appendChild(b)});
-function show(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));if(k==='issues')loadIssues();if(k==='history')loadHistory()}
+function show(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));if(k==='issues')loadIssues();if(k==='history')loadHistory();if(k==='portfolio')loadPortfolio()}
 async function api(url,opt){const r=await fetch(url,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
 
 function md(text){
@@ -90,21 +92,26 @@ function renderTool(k,e){const d=e.data||{};let body='';
   else if(e.tool==='opportunities')body=tbl(d.opportunities,['opp_id','opp_type','product_id','stage','amount_eur','expected_close_date','is_open','overdue','next_step']);
   else if(e.tool==='meeting_notes')body=(d.notes.length?d.notes.map(n=>`<details><summary>${esc(n.note_id)} · ${esc(n.meeting_date)} · ${esc(n.title)}</summary><pre style="white-space:pre-wrap">${esc(n.body)}</pre></details>`).join(''):'<div class="mut">No notes on file</div>');
   else if(e.tool==='data_quality')body=`<div class="kpis"><div class="kpi">Confidence<b>${esc(d.confidence)}</b></div><div class="kpi">Issues<b>${d.issue_count}</b></div></div>`+tbl(d.issues,['severity','type','detail']);
+  else if(e.tool==='note_conflicts')body=`<div class="kpis"><div class="kpi">Conflicts<b class="bad">${d.conflict_count}</b></div><div class="kpi">Unconfirmed<b class="warn">${d.unconfirmed_count}</b></div><div class="kpi">Consistent<b class="ok">${d.consistent_count}</b></div></div>`+(d.items.length?d.items.map(i=>`<details ${i.status!=='consistent'?'open':''}><summary><span class="${i.status==='conflict'?'bad':i.status==='unconfirmed'?'warn':'ok'}">${esc(i.status)}</span> · ${esc(i.note_id)} · ${esc(i.signal)}</summary><p><i>${esc(i.note_text)}</i></p><ul>${i.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${i.question?`<p><b>Question:</b> ${esc(i.question)}</p>`:''}</details>`).join(''):'<div class="mut">No testable claims found in the notes</div>')+(d.skipped_notes.length?'<div class="mut">Skipped: '+d.skipped_notes.map(s=>esc(s.note_id+' ('+s.reason+')')).join('; ')+'</div>':'');
   else if(e.tool==='client_profile')body=kv(d);else body=json(d);
   const w=e.warnings&&e.warnings.length?`<div class="warn">${e.warnings.map(x=>'⚠ '+esc(x)).join('<br>')}</div>`:'';
-  return `<details ${['contract_status','usage_trend','data_quality'].includes(e.tool)?'open':''}><summary>${esc(e.tool)} <span class="mut">(${esc(k)})</span></summary>${w}${body}<details><summary>cite_ids (${(e.cite_ids||[]).length})</summary><div>${(e.cite_ids||[]).map(c=>`<span class="cite ${c.startsWith('calc')?'calc':''}" data-id="${esc(c)}">${esc(c)}</span>`).join(' ')}</div></details><details><summary>raw JSON</summary>${json(e)}</details></details>`}
+  return `<details ${['contract_status','usage_trend','data_quality','note_conflicts'].includes(e.tool)?'open':''}><summary>${esc(e.tool)} <span class="mut">(${esc(k)})</span></summary>${w}${body}<details><summary>cite_ids (${(e.cite_ids||[]).length})</summary><div>${(e.cite_ids||[]).map(c=>`<span class="cite ${c.startsWith('calc')?'calc':''}" data-id="${esc(c)}">${esc(c)}</span>`).join(' ')}</div></details><details><summary>raw JSON</summary>${json(e)}</details></details>`}
 function renderEvidence(ev){return Object.entries(ev).filter(([k])=>k!=='resolve_client').map(([k,e])=>renderTool(k,e)).join('')}
 
 function renderVerify(r){const v=r.verification;if(!v)return '';const vt=a=>a&&a.length?tbl(a.map(x=>({line:x.line,type:x.type,detail:x.detail,text:x.text.slice(0,140)})),['line','type','detail','text']):'<div class="mut">none</div>';
   return `<div class="kpis"><div class="kpi">Final status<b class="${v.ok?'ok':'bad'}">${v.ok?'PASSED':'ISSUES'}</b></div><div class="kpi">Numbers checked<b>${v.numbers_checked}</b></div><div class="kpi">First-draft violations<b>${v.first_pass_violations.length}</b></div><div class="kpi">Repaired by model<b>${v.repaired}</b></div><div class="kpi">Lines removed<b>${v.removed_lines.length}</b></div></div>
+  ${renderQuality(r)}
   <p class="mut">Policy: unsupported numbers, dates or citation IDs are removed after one repair attempt; uncited lines are kept but marked unverified.</p>
   <h3>First-draft violations</h3>${vt(v.first_pass_violations)}<h3>Remaining violations</h3>${vt(v.violations)}<h3>Removed lines</h3>${v.removed_lines.length?'<ul>'+v.removed_lines.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<div class="mut">none</div>'}`}
+function renderQuality(r){const q=r.quality;if(!q)return '';const ru=q.rubric,j=q.judge;
+  return `<h3>Quality</h3><div class="kpis"><div class="kpi">Rubric score<b>${ru.score_pct}%</b></div>${j&&!j.error?['relevance','actionability','insight','honesty','clarity','mean'].map(k=>`<div class="kpi">Judge ${k}<b>${j[k]}${k==='mean'?'':' / 5'}</b></div>`).join(''):'<div class="kpi">LLM judge<b class="mut">'+(j&&j.error?'error':'not run')+'</b></div>'}</div>${j&&j.comments?`<p class="mut">Judge: ${esc(j.comments)}</p>`:''}${tbl(ru.items.map(i=>({check:i.check,passed:i.passed?'yes':'NO',weight:i.weight,detail:i.detail})),['check','passed','weight','detail'])}`}
 function renderTrace(r){const p=r.plan||{};return `<h3>Plan</h3>${kv({planner:p.planner,trigger:p.trigger,focus:p.focus,emphasis:p.emphasis})}<div><b>Tools</b> ${(p.tools||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div><div style="margin-top:.4rem"><b>Sections</b> ${(p.sections||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join(' ')}</div>${(p.questions_to_resolve||[]).length?'<h4>Questions to resolve</h4><ul>'+p.questions_to_resolve.map(q=>`<li>${esc(q)}</li>`).join('')+'</ul>':''}
-  <h3>Trace</h3>${tbl((r.trace||[]).map(t=>({step:t.step,seconds:t.seconds??'',detail:JSON.stringify(Object.fromEntries(Object.entries(t).filter(([k])=>!['step','seconds'].includes(k))))})),['step','seconds','detail'])}<div class="mut">Total ${r.total_seconds??''} s</div>`}
+  <h3>Trace</h3>${renderTotals(r)}${tbl((r.trace||[]).map(t=>({step:t.step,type:t.type||'',model:t.model||'',seconds:t.seconds??'',prompt_tokens:t.prompt_tokens??'',completion_tokens:t.completion_tokens??'',cost_usd:t.cost_usd??'',detail:JSON.stringify(Object.fromEntries(Object.entries(t).filter(([k])=>!['step','type','model','seconds','prompt_tokens','completion_tokens','cost_usd','tokens'].includes(k))))})),['step','type','model','seconds','prompt_tokens','completion_tokens','cost_usd','detail'])}`}
+function renderTotals(r){const t=r.totals;if(!t)return '';return `<div class="kpis"><div class="kpi">Total time<b>${t.seconds} s</b></div><div class="kpi">Tool calls<b>${t.tool_calls}</b></div><div class="kpi">LLM calls<b>${t.llm_calls}</b></div><div class="kpi">Tokens<b>${t.tokens}</b></div><div class="kpi">Est. cost<b>$${t.cost_usd}</b></div></div>`}
 
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 function renderRun(r,label){CUR=r;const v=r.verification;
-  $('status').innerHTML=`<b>${esc(label||r.client_name+' · '+r.trigger)}</b> ${v?`· <span class="${v.ok?'ok':'bad'}">verification ${v.ok?'passed':'issues found'}</span>`:''} · mode ${esc(r.mode||'')} · ${r.total_seconds??''} s ${r.output_dir?'· saved to '+esc(r.output_dir):''}`;
+  $('status').innerHTML=`<b>${esc(label||r.client_name+' · '+r.trigger)}</b> ${v?`· <span class="${v.ok?'ok':'bad'}">verification ${v.ok?'passed':'issues found'}</span>`:''} · mode ${esc(r.mode||'')} · ${r.total_seconds??''} s ${r.totals?'· '+r.totals.tokens+' tokens · $'+r.totals.cost_usd:''} ${r.output_dir?'· saved to '+esc(r.output_dir):''}`;
   $('p-briefing').innerHTML=`<div class="row" style="margin:0 0 .8rem"><button class="sec" id="dlB">Download briefing.md</button><button class="sec" id="dlE">Download evidence.json</button><button class="sec" onclick="navigator.clipboard.writeText(CUR.briefing)">Copy markdown</button></div><div class="md">${md(r.briefing)}</div><p class="mut">Click any citation chip to see the source row or tool output.</p>`;
   $('dlB').onclick=()=>dl('briefing.md',r.briefing,'text/markdown');$('dlE').onclick=()=>dl('evidence.json',JSON.stringify(r.evidence,null,1),'application/json');
   $('p-verify').innerHTML=renderVerify(r);$('p-evidence').innerHTML=renderEvidence(r.evidence);$('p-trace').innerHTML=renderTrace(r);show('briefing')}
@@ -113,13 +120,22 @@ async function loadIssues(){const rows=await api('/api/issues');$('p-issues').in
 async function loadHistory(){const rs=await api('/api/runs');$('p-history').innerHTML=`<h3>Saved runs</h3>`+(rs.length?`<table><tr><th>Run</th><th>Saved</th><th></th></tr>${rs.map(r=>`<tr><td>${esc(r.name)}</td><td>${new Date(r.modified*1000).toLocaleString()}</td><td><button class="sec" data-run="${esc(r.name)}">Open</button></td></tr>`).join('')}</table>`:'<div class="mut">No runs yet.</div>')+'<div id="evalOut"></div>';
   document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const j=await api('/api/runs/'+b.dataset.run);renderRun({...j,client_name:b.dataset.run,trigger:'',mode:'saved'},'Saved run '+b.dataset.run)})}
 
+let PF_BY='risk',PF_ROWS=[];
+async function loadPortfolio(by){if(by)PF_BY=by;$('p-portfolio').innerHTML='<div class="mut">Scoring all clients...</div>';
+  const j=await api('/api/portfolio?by='+PF_BY);PF_ROWS=j.rows;const risk=PF_BY==='risk';
+  $('p-portfolio').innerHTML=`<div class="row" style="margin:0 0 .8rem"><button class="${risk?'':'sec'}" onclick="loadPortfolio('risk')">Rank by renewal risk</button><button class="${risk?'sec':''}" onclick="loadPortfolio('growth')">Rank by growth potential</button><button class="sec" onclick="pfCsv()">Download CSV</button></div>
+  <p class="mut">Scores (0-100) add up weighted, explainable drivers computed in code (weights in app/scoring.json). Click a row to prepare a briefing.</p>
+  <table><tr><th>#</th><th>Client</th><th>Segment</th><th>Tier</th><th>ARR (EUR)</th><th>Contract end</th><th>${risk?'Risk':'Growth'}</th><th>Top drivers</th></tr>${PF_ROWS.map(r=>{const s=risk?r.risk_score:r.growth_score,b=risk?r.risk_band:r.growth_band,dr=risk?r.risk_drivers:r.growth_drivers;return `<tr style="cursor:pointer" data-pf="${esc(r.client_id)}"><td>${r.rank}</td><td><b>${esc(r.client_name)}</b><div class="mut">${esc(r.client_id)}</div></td><td>${esc(r.segment)}</td><td>${esc(r.tier)}</td><td>${r.arr_eur??'-'}</td><td>${esc(r.contract_end??'none')}</td><td><span class="tag ${risk?(b==='high'?'declining':''):(b==='high'?'growing':'')}">${s} ${b}</span></td><td>${dr.map(x=>esc(x)).join('<br>')}</td></tr>`}).join('')}</table>`;
+  document.querySelectorAll('[data-pf]').forEach(tr=>tr.onclick=()=>{$('client').value=tr.dataset.pf;$('trigger').value=PF_BY==='risk'?'at_risk':'upsell';$('trigger').onchange&&$('trigger').onchange();$('status').innerHTML='Prepared <b>'+esc(tr.dataset.pf)+'</b> with trigger '+esc($('trigger').value)+'. Click Generate briefing.'})}
+function pfCsv(){const rows=[['rank','client_id','client_name','segment','tier','arr_eur','contract_end','risk_score','risk_band','growth_score','growth_band','risk_drivers','growth_drivers']].concat(PF_ROWS.map(r=>[r.rank,r.client_id,r.client_name,r.segment,r.tier,r.arr_eur??'',r.contract_end??'',r.risk_score,r.risk_band,r.growth_score,r.growth_band,r.risk_drivers.join(' | '),r.growth_drivers.join(' | ')]));
+  dl('portfolio_'+PF_BY+'.csv',rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
 async function generate(){const btn=$('go');btn.disabled=true;btn.innerHTML='<span class="spin"></span> Working...';$('status').textContent='Running planner, tools, writer and verifier...';
-  try{renderRun(await api('/api/briefing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:$('client').value,trigger:$('trigger').value,rep_context:$('ctx').value,offline:$('offline').checked})}))}
+  try{renderRun(await api('/api/briefing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:$('client').value,trigger:$('trigger').value,rep_context:$('ctx').value,offline:$('offline').checked,judge:$('judge').checked})}))}
   catch(e){$('status').innerHTML=`<span class="bad">${esc(e.message)}</span>`}finally{btn.disabled=false;btn.textContent='Generate briefing'}}
 async function explore(){try{$('status').textContent='Running deterministic tools...';const j=await api('/api/explore/'+encodeURIComponent($('client').value));CUR={evidence:j.evidence};
   $('status').innerHTML=`<b>Explore: ${esc(j.client.client_name)}</b> · deterministic tools only, no LLM`;$('p-evidence').innerHTML=renderEvidence(j.evidence);show('evidence')}catch(e){$('status').innerHTML=`<span class="bad">${esc(e.message)}</span>`}}
 
-(async()=>{META=await api('/api/meta');$('pMode').textContent=META.mode==='llm'?'Groq: '+META.model:'Offline mode (no GROQ_API_KEY)';$('pAsOf').textContent='as of '+META.as_of;$('pDb').textContent=META.clients.length+' clients';
+(async()=>{META=await api('/api/meta');$('pMode').textContent=META.mode==='llm'?'Groq: '+META.model:'Offline mode (no GROQ_API_KEY)';if(META.mode!=='llm')$('pMode').title=META.env_file_found?'.env found at '+META.env_file+' but GROQ_API_KEY is empty':'No .env file at '+META.env_file;$('pAsOf').textContent='as of '+META.as_of;$('pDb').textContent=META.clients.length+' clients';
   if(META.mode!=='llm'){$('offline').checked=true}
   $('clientList').innerHTML=META.clients.flatMap(c=>[`<option value="${esc(c.client_name)}">${c.client_id} · ${esc(c.segment)}</option>`]).join('');
   $('trigger').innerHTML=Object.keys(META.triggers).map(t=>`<option>${t}</option>`).join('');

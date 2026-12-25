@@ -14,7 +14,7 @@ You are given:
 
 3. Every bullet or sentence that states a fact must end with one or more citations, each in its own brackets, e.g. [contracts:K-0002][calc:contract_status].
    - Use only ids that appear in the evidence (the "cite_ids" lists, or row ids shown inline such as ticket_id, opp_id, note_id, contract_id).
-   - Use calc:<tool> for computed values (calc:usage_trend, calc:support_summary, calc:contract_status, calc:whitespace, calc:data_quality, calc:opportunities, calc:meeting_notes).
+   - Use calc:<tool> for computed values (calc:usage_trend, calc:support_summary, calc:contract_status, calc:whitespace, calc:data_quality, calc:opportunities, calc:meeting_notes, calc:note_conflicts).
 
 4. Dates must be written in ISO form exactly as in the evidence (2026-12-02). Use digits for counts.
 
@@ -31,6 +31,8 @@ You are given:
 9. For the direction of a trend (up, down, stable) use only the "trend", "change_*_pct" and "summary" fields of usage_trend. Never infer direction yourself from last_6_months.
 
 10. Headline and summary bullets are claims too: end each one with citations to the evidence behind it (for example [calc:contract_status][calc:usage_trend][calc:support_summary][note:N-006]). Use plain ASCII square brackets [ ] only. Never use full-width or lenticular brackets.
+
+11. note_conflicts: every item with status "conflict" or "unconfirmed" must be raised as a question for the rep, using the wording of its "question" field and keeping its numbers unchanged. Cite it with [note:<note_id>][calc:note_conflicts]. Do not decide who is right. Items with status "consistent" may be mentioned as corroboration.
 
 ## FORMAT
 
